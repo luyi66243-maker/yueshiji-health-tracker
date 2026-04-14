@@ -1,0 +1,37 @@
+{
+  "/Users/yi/月事记/月事记/ContentView.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ContentView.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ContentView.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ContentView.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ContentView.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ContentView.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Models/CycleRecord.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleRecord.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleRecord.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleRecord.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleRecord.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleRecord.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Services/CycleCalculator.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleCalculator.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleCalculator.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleCalculator.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleCalculator.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleCalculator.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Utils/Constants.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/Constants.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/Constants.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/Constants.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/Constants.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/Constants.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Views/Profile/CycleHistoryView.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleHistoryView.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleHistoryView.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleHistoryView.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleHistoryView.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/CycleHistoryView.swiftdeps"
+  }
+}

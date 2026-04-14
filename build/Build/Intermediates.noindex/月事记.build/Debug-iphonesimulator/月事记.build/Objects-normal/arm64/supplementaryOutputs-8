@@ -1,0 +1,37 @@
+{
+  "/Users/yi/月事记/月事记/ViewModels/ProfileViewModel.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ProfileViewModel.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ProfileViewModel.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ProfileViewModel.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ProfileViewModel.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ProfileViewModel.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Views/Calendar/PeriodRecordView.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/PeriodRecordView.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/PeriodRecordView.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/PeriodRecordView.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/PeriodRecordView.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/PeriodRecordView.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Views/Onboarding/PeriodInfoView.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/PeriodInfoView.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/PeriodInfoView.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/PeriodInfoView.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/PeriodInfoView.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/PeriodInfoView.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Views/Profile/ProfileView.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ProfileView.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ProfileView.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ProfileView.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ProfileView.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/ProfileView.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Views/Recommend/RecommendView.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/RecommendView.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/RecommendView.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/RecommendView.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/RecommendView.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/RecommendView.swiftdeps"
+  }
+}

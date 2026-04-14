@@ -1,0 +1,37 @@
+{
+  "/Users/yi/月事记/月事记/Models/HealthMetric.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthMetric.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthMetric.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthMetric.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthMetric.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthMetric.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Resources/HygieneKnowledge.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HygieneKnowledge.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HygieneKnowledge.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HygieneKnowledge.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HygieneKnowledge.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HygieneKnowledge.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Views/Home/HomeView.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HomeView.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HomeView.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HomeView.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HomeView.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HomeView.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Views/Onboarding/HealthDataView.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthDataView.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthDataView.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthDataView.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthDataView.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthDataView.swiftdeps"
+  },
+  "/Users/yi/月事记/月事记/Views/Profile/HealthDataManageView.swift" : {
+    "const-values" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthDataManageView.swiftconstvalues",
+    "dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthDataManageView.d",
+    "diagnostics" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthDataManageView.dia",
+    "object" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthDataManageView.o",
+    "swift-dependencies" : "/Users/yi/月事记/build/Build/Intermediates.noindex/月事记.build/Debug-iphonesimulator/月事记.build/Objects-normal/arm64/HealthDataManageView.swiftdeps"
+  }
+}
