@@ -44,7 +44,7 @@ struct FoodCategoryView: View {
                     .frame(width: 72, height: 72)
                 
                 Image(systemName: category.iconName)
-                    .font(.system(size: 32))
+                    .font(.system(size: AppConstants.FontSize.display))
                     .foregroundColor(category.color)
             }
             
@@ -75,7 +75,7 @@ struct FoodListCard: View {
         HStack(spacing: AppConstants.Spacing.md) {
             // 使用 SF Symbol，避免 emoji 缺字形显示为问号
             Image(systemName: food.iconSymbolName)
-                .font(.system(size: 28))
+                .font(.system(size: AppConstants.FontSize.title1))
                 .foregroundColor(food.category.color)
                 .frame(width: 60, height: 60)
                 .background(food.category.color.opacity(0.1))
@@ -96,7 +96,7 @@ struct FoodListCard: View {
                 
                 // 功效标签
                 Text(food.benefit)
-                    .font(.system(size: 11))
+                    .font(.system(size: AppConstants.FontSize.micro))
                     .foregroundColor(.textSecondary)
                     .lineLimit(1)
                 
@@ -104,7 +104,7 @@ struct FoodListCard: View {
                 HStack(spacing: 4) {
                     ForEach(food.applicablePhases.prefix(3), id: \.self) { phase in
                         Text(phase)
-                            .font(.system(size: 10))
+                            .font(.system(size: AppConstants.FontSize.tiny))
                             .foregroundColor(phaseColor(for: phase))
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
@@ -118,13 +118,13 @@ struct FoodListCard: View {
             
             // 箭头
             Image(systemName: "chevron.right")
-                .font(.system(size: 14))
+                .font(.system(size: AppConstants.FontSize.small))
                 .foregroundColor(.textPlaceholder)
         }
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
     }
     
     /// 获取阶段对应的颜色

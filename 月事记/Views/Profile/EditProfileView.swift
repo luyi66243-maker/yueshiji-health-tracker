@@ -6,7 +6,6 @@ struct EditProfileView: View {
     
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.colorScheme) private var colorScheme
     
     @Query private var userProfiles: [UserProfile]
     

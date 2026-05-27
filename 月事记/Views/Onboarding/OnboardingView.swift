@@ -152,7 +152,7 @@ struct OnboardingView: View {
                     .foregroundColor(.primaryPink)
                     .frame(maxWidth: .infinity)
                     .frame(height: 54)
-                    .background(Color.white)
+                    .background(Color.cardBackground)
                     .cornerRadius(AppConstants.CornerRadius.large)
                     .shadow(color: Color.black.opacity(0.1), radius: 10, x: 0, y: 5)
                 }
@@ -173,7 +173,7 @@ struct OnboardingView: View {
                     .foregroundColor(.primaryPink)
                     .frame(maxWidth: .infinity)
                     .frame(height: 54)
-                    .background(Color.white)
+                    .background(Color.cardBackground)
                     .cornerRadius(AppConstants.CornerRadius.large)
                     .shadow(color: Color.black.opacity(0.1), radius: 10, x: 0, y: 5)
                 }

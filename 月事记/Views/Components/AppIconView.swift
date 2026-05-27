@@ -17,9 +17,9 @@ struct AppIconView: View {
                 .fill(
                     LinearGradient(
                         colors: [
-                            Color(hex: "FFB5C5"),
-                            Color(hex: "E8A4C9"),
-                            Color(hex: "C4A7D7")
+                        .primaryPink,
+                        .warmPink,
+                        .lavender
                         ],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
@@ -41,15 +41,15 @@ struct AppIconView: View {
                     MoonShape()
                         .fill(Color.white)
                         .frame(width: size * 0.45, height: size * 0.45)
-                        .shadow(color: Color.black.opacity(0.1), radius: size * 0.02, x: 0, y: size * 0.01)
+                        .shadow(color: Color.textPrimary.opacity(0.1), radius: size * 0.02, x: 0, y: size * 0.01)
                     
                     // 小花装饰 - 右上角
-                    SmallFlowerView(petalColor: Color.white.opacity(0.9), centerColor: Color(hex: "FFD4E0"))
+                    SmallFlowerView(petalColor: Color.cardBackground.opacity(0.9), centerColor: Color.primaryPink.opacity(0.7))
                         .frame(width: size * 0.15, height: size * 0.15)
                         .offset(x: size * 0.18, y: -size * 0.15)
                     
                     // 小花装饰 - 左下角
-                    SmallFlowerView(petalColor: Color.white.opacity(0.85), centerColor: Color(hex: "E8C4D7"))
+                    SmallFlowerView(petalColor: Color.cardBackground.opacity(0.85), centerColor: Color.lavender.opacity(0.8))
                         .frame(width: size * 0.12, height: size * 0.12)
                         .offset(x: -size * 0.2, y: size * 0.12)
                     

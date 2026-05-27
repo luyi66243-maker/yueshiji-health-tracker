@@ -6,7 +6,6 @@ struct AddHealthMetricView: View {
     
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.colorScheme) private var colorScheme
     
     // MARK: - 表单状态
     @State private var selectedCategory: MetricCategory = .bloodRoutine

@@ -1,0 +1,26 @@
+{
+  "name": "月事记",
+  "appid": "wx6e2730c126179f03"
+  "description": "经期记录与健康管理小程序",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "wx6e2730c126179f03"
+    "setting": {
+      "urlCheck": true,
+      "es6": true,
+      "enhance": true,
+      "minified": true
+    },
+    "permission": {
+      "scope.userLocation": {
+        "desc": "用于定位地区（默认不启用，建议使用手动选择）"
+      }
+    },
+    "requiredPrivateInfos": [],
+    "optimization": {
+      "subPackages": true
+    }
+  }
+}

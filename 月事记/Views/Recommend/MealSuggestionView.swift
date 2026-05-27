@@ -63,7 +63,7 @@ struct MealSuggestionView: View {
                     .frame(width: 72, height: 72)
                 
                 Image(systemName: "fork.knife.circle.fill")
-                    .font(.system(size: 36))
+                    .font(.system(size: AppConstants.FontSize.display))
                     .foregroundColor(phase.color)
             }
             
@@ -73,7 +73,7 @@ struct MealSuggestionView: View {
             
             HStack(spacing: AppConstants.Spacing.xs) {
                 Image(systemName: phase.icon)
-                    .font(.system(size: 14))
+                    .font(.system(size: AppConstants.FontSize.small))
                 Text("适合\(phase.rawValue)")
                     .font(.system(size: AppConstants.FontSize.body))
             }
@@ -96,7 +96,7 @@ struct MealSuggestionView: View {
             Text(tipContent)
                 .font(.system(size: AppConstants.FontSize.caption))
                 .foregroundColor(.textSecondary)
-                .lineSpacing(6)
+                .lineSpacing(AppConstants.LineSpacing.relaxed)
         }
         .padding(AppConstants.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -174,7 +174,7 @@ struct MealCard: View {
             // 餐食类型图标
             VStack {
                 Text(mealType.emoji)
-                    .font(.system(size: 28))
+                    .font(.system(size: AppConstants.FontSize.title1))
                 
                 Text(mealType.title)
                     .font(.system(size: AppConstants.FontSize.caption, weight: .semibold))
@@ -191,14 +191,14 @@ struct MealCard: View {
             VStack(alignment: .leading, spacing: AppConstants.Spacing.xs) {
                 // 时间提示
                 Text(timeHint)
-                    .font(.system(size: 10))
+                    .font(.system(size: AppConstants.FontSize.tiny))
                     .foregroundColor(.textPlaceholder)
                 
                 // 餐食内容
                 Text(content)
                     .font(.system(size: AppConstants.FontSize.body))
                     .foregroundColor(.textPrimary)
-                    .lineSpacing(4)
+                    .lineSpacing(AppConstants.LineSpacing.normal)
             }
             
             Spacer()
@@ -206,7 +206,7 @@ struct MealCard: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
     }
     
     private var timeHint: String {

@@ -8,7 +8,7 @@ struct MetricTrendView: View {
     let metricType: String
     
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.colorScheme) private var colorScheme
+    
     
     @Query(sort: \HealthMetric.recordDate)
     private var allMetrics: [HealthMetric]
@@ -113,7 +113,7 @@ struct MetricTrendView: View {
             }
             .padding(AppConstants.Spacing.md)
         }
-        .background(colorScheme == .dark ? Color(.systemBackground) : Color.creamBackground)
+        .background(Color.creamBackground)
         .navigationTitle(metricType)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -157,7 +157,7 @@ struct MetricTrendView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(AppConstants.Spacing.lg)
-        .background(colorScheme == .dark ? Color(.secondarySystemBackground) : .white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
     }
     
@@ -264,7 +264,7 @@ struct MetricTrendView: View {
             .frame(height: 250)
         }
         .padding(AppConstants.Spacing.md)
-        .background(colorScheme == .dark ? Color(.secondarySystemBackground) : .white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
     }
     
@@ -281,7 +281,7 @@ struct MetricTrendView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(AppConstants.Spacing.xxl)
-        .background(colorScheme == .dark ? Color(.secondarySystemBackground) : .white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
     }
     
@@ -298,7 +298,7 @@ struct MetricTrendView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(AppConstants.Spacing.xxl)
-        .background(colorScheme == .dark ? Color(.secondarySystemBackground) : .white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
     }
     
@@ -337,7 +337,7 @@ struct MetricTrendView: View {
             }
         }
         .padding(AppConstants.Spacing.md)
-        .background(colorScheme == .dark ? Color(.secondarySystemBackground) : .white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
     }
 }

@@ -73,7 +73,7 @@ struct RecommendView: View {
                     .frame(width: 56, height: 56)
                 
                 Image(systemName: viewModel.currentPhase.icon)
-                    .font(.system(size: 24))
+                    .font(.system(size: AppConstants.FontSize.title2))
                     .foregroundColor(viewModel.currentPhase.color)
             }
             
@@ -101,10 +101,10 @@ struct RecommendView: View {
             } label: {
                 VStack(spacing: 2) {
                     Image(systemName: "lightbulb.fill")
-                        .font(.system(size: 20))
+                        .font(.system(size: AppConstants.FontSize.title3))
                         .foregroundColor(.lutealOrange)
                     Text("小贴士")
-                        .font(.system(size: 10))
+                        .font(.system(size: AppConstants.FontSize.tiny))
                         .foregroundColor(.textSecondary)
                 }
                 .frame(width: 50, height: 50)
@@ -115,7 +115,7 @@ struct RecommendView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
     }
     
     // MARK: - 今日饮食推荐区域
@@ -139,7 +139,7 @@ struct RecommendView: View {
                         Text("餐食搭配")
                             .font(.system(size: AppConstants.FontSize.caption))
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 10))
+                            .font(.system(size: AppConstants.FontSize.tiny))
                     }
                     .foregroundColor(.primaryPink)
                 }
@@ -181,7 +181,7 @@ struct RecommendView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
     }
     
     // MARK: - 禁忌食物提醒
@@ -243,7 +243,7 @@ struct RecommendView: View {
             } label: {
                 HStack {
                     Image(systemName: "heart.circle.fill")
-                        .font(.system(size: 24))
+                        .font(.system(size: AppConstants.FontSize.title2))
                         .foregroundColor(.primaryPink)
                         .frame(width: 44, height: 44)
                         .background(Color.primaryPink.opacity(0.15))
@@ -266,7 +266,7 @@ struct RecommendView: View {
                 .padding(AppConstants.Spacing.md)
                 .background(Color.cardBackground)
                 .cornerRadius(AppConstants.CornerRadius.large)
-                .shadow(color: .black.opacity(0.05), radius: 5, x: 0, y: 2)
+                .shadow(AppConstants.Shadow.light)
             }
             
         }
@@ -285,9 +285,9 @@ struct RecommendView: View {
                         // 标签
                         HStack(spacing: 4) {
                             Image(systemName: "sparkles")
-                                .font(.system(size: 10))
+                                .font(.system(size: AppConstants.FontSize.tiny))
                             Text("精选知识")
-                                .font(.system(size: 10, weight: .medium))
+                                .font(.system(size: AppConstants.FontSize.tiny, weight: .medium))
                         }
                         .foregroundColor(.white.opacity(0.9))
                         .padding(.horizontal, 8)
@@ -308,9 +308,9 @@ struct RecommendView: View {
                         // 文章数量提示
                         HStack(spacing: 4) {
                             Image(systemName: "doc.text.fill")
-                                .font(.system(size: 12))
-                            Text("\(HygieneKnowledge.allArticles.count)篇专业文章")
-                                .font(.system(size: 12))
+                                .font(.system(size: AppConstants.FontSize.caption))
+                            Text("\\(HygieneKnowledge.allArticles.count)篇专业文章")
+                                .font(.system(size: AppConstants.FontSize.caption))
                         }
                         .foregroundColor(.white.opacity(0.8))
                         .padding(.top, 4)
@@ -325,7 +325,7 @@ struct RecommendView: View {
                             .frame(width: 72, height: 72)
                         
                         Image(systemName: "book.fill")
-                            .font(.system(size: 32))
+                            .font(.system(size: AppConstants.FontSize.display))
                             .foregroundColor(.white)
                     }
                 }
@@ -340,7 +340,7 @@ struct RecommendView: View {
                     Spacer()
                     
                     Image(systemName: "arrow.right.circle.fill")
-                        .font(.system(size: 20))
+                        .font(.system(size: AppConstants.FontSize.title3))
                         .foregroundColor(.white)
                 }
                 .padding(.horizontal, AppConstants.Spacing.lg)
@@ -355,7 +355,7 @@ struct RecommendView: View {
                 )
             )
             .cornerRadius(AppConstants.CornerRadius.large)
-            .shadow(color: Color.primaryPink.opacity(0.3), radius: 12, x: 0, y: 6)
+            .shadow(AppConstants.Shadow.elevated)
         }
     }
 }
@@ -368,7 +368,7 @@ struct FoodCard: View {
         VStack(spacing: AppConstants.Spacing.xs) {
             // 使用 SF Symbol，避免 emoji 缺字形显示为问号
             Image(systemName: food.iconSymbolName)
-                .font(.system(size: 30))
+                .font(.system(size: AppConstants.FontSize.title3))
                 .foregroundColor(food.category.color)
                 .frame(width: 44, height: 44)
                 .background(food.category.color.opacity(0.12))
@@ -381,8 +381,8 @@ struct FoodCard: View {
             
             // 分类标签
             Text(food.category.rawValue)
-                .font(.system(size: 10))
-                .foregroundColor(food.category.color)
+                    .font(.system(size: AppConstants.FontSize.tiny))
+                    .foregroundColor(food.category.color)
                 .padding(.horizontal, 6)
                 .padding(.vertical, 2)
                 .background(food.category.color.opacity(0.1))
@@ -391,7 +391,7 @@ struct FoodCard: View {
         .frame(width: 90, height: 110)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
-        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+            .shadow(AppConstants.Shadow.light)
     }
 }
 
@@ -402,7 +402,7 @@ struct FoodCategoryCard: View {
     var body: some View {
         VStack(spacing: AppConstants.Spacing.sm) {
             Image(systemName: category.iconName)
-                .font(.system(size: 28))
+                .font(.system(size: AppConstants.FontSize.title1))
                 .foregroundColor(category.color)
             
             Text(category.rawValue)
@@ -410,7 +410,7 @@ struct FoodCategoryCard: View {
                 .foregroundColor(.textPrimary)
             
             Text(category.description)
-                .font(.system(size: 10))
+                .font(.system(size: AppConstants.FontSize.tiny))
                 .foregroundColor(.textSecondary)
                 .lineLimit(1)
         }
@@ -484,7 +484,7 @@ struct DailyTipView: View {
                         .frame(width: 80, height: 80)
                     
                     Image(systemName: phase.icon)
-                        .font(.system(size: 36))
+                        .font(.system(size: AppConstants.FontSize.display))
                         .foregroundColor(phase.color)
                 }
                 .padding(.top, AppConstants.Spacing.xl)
@@ -497,11 +497,11 @@ struct DailyTipView: View {
                 Text(tip)
                     .font(.system(size: AppConstants.FontSize.body))
                     .foregroundColor(.textPrimary)
-                    .lineSpacing(8)
+                    .lineSpacing(AppConstants.LineSpacing.paragraph)
                     .padding(AppConstants.Spacing.lg)
                     .background(Color.cardBackground)
                     .cornerRadius(AppConstants.CornerRadius.large)
-                    .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 2)
+                    .shadow(AppConstants.Shadow.card)
                 
                 Spacer()
             }

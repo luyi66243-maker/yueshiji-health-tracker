@@ -70,9 +70,9 @@ struct MusicRecommendView: View {
     private var musicBackground: some View {
         LinearGradient(
             colors: [
-                Color(hex: "1a1a2e"),
-                Color(hex: "16213e"),
-                Color(hex: "0f3460")
+                .healingDark,
+                .healingMid,
+                .healingBlue
             ],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
@@ -96,7 +96,7 @@ struct MusicRecommendView: View {
                     HStack(spacing: AppConstants.Spacing.md) {
                         // 表情图标
                         Text(firstPlaylist.iconEmoji)
-                            .font(.system(size: 40))
+                            .font(.system(size: AppConstants.FontSize.jumbo))
                         
                         VStack(alignment: .leading, spacing: 4) {
                             Text("为你推荐")
@@ -116,7 +116,7 @@ struct MusicRecommendView: View {
                         Spacer()
                         
                         Image(systemName: "play.circle.fill")
-                            .font(.system(size: 36))
+                            .font(.system(size: AppConstants.FontSize.display))
                             .foregroundColor(.white.opacity(0.9))
                     }
                     .padding(AppConstants.Spacing.md)
@@ -159,7 +159,7 @@ struct MusicRecommendView: View {
         }) {
             HStack(spacing: 6) {
                 Image(systemName: scene.iconName)
-                    .font(.system(size: 14))
+                    .font(.system(size: AppConstants.FontSize.small))
                 Text(scene.rawValue)
                     .font(.system(size: AppConstants.FontSize.caption, weight: .medium))
             }
@@ -188,7 +188,7 @@ struct MusicRecommendView: View {
             // 歌单头部
             HStack(spacing: AppConstants.Spacing.sm) {
                 Text(playlist.iconEmoji)
-                    .font(.system(size: 32))
+                    .font(.system(size: AppConstants.FontSize.display))
                 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(playlist.name)
@@ -220,7 +220,7 @@ struct MusicRecommendView: View {
                 Spacer()
                 HStack(spacing: 4) {
                     Image(systemName: "magnifyingglass")
-                        .font(.system(size: 12))
+                        .font(.system(size: AppConstants.FontSize.caption))
                     Text("可在 QQ音乐、网易云音乐等平台搜索收听~")
                         .font(.system(size: AppConstants.FontSize.caption))
                 }
@@ -268,7 +268,7 @@ struct MusicRecommendView: View {
                 
                 // 播放图标
                 Image(systemName: "play.circle.fill")
-                    .font(.system(size: 18))
+                    .font(.system(size: AppConstants.FontSize.headline))
                     .foregroundColor(selectedScene.color.opacity(0.8))
             }
             .padding(.vertical, 4)
@@ -336,7 +336,7 @@ struct MusicRecommendView: View {
     private var bottomTip: some View {
         HStack(spacing: AppConstants.Spacing.sm) {
             Image(systemName: "headphones")
-                .font(.system(size: 20))
+                .font(.system(size: AppConstants.FontSize.title3))
                 .foregroundColor(.lavender)
             
             Text("音乐是最好的疗愈~ 戴上耳机，享受属于你的时光")

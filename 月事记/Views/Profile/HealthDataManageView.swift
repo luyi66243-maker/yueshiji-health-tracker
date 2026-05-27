@@ -5,7 +5,6 @@ import SwiftData
 struct HealthDataManageView: View {
     
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.colorScheme) private var colorScheme
     
     @Query(sort: \HealthMetric.recordDate, order: .reverse)
     private var allMetrics: [HealthMetric]
@@ -157,8 +156,6 @@ struct CategoryHeader: View {
 /// 指标行视图
 struct MetricRowView: View {
     let metric: HealthMetric
-    
-    @Environment(\.colorScheme) private var colorScheme
     
     /// 是否超出正常范围
     private var isOutOfRange: Bool {

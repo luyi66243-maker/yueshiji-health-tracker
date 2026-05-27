@@ -34,13 +34,13 @@ struct MotivationalCardView: View {
     /// 当前渐变色（基于日期变化）
     private var currentGradient: [Color] {
         let gradients: [[Color]] = [
-            [Color(hex: "FFB5C5"), Color(hex: "C4A7D7")],  // 粉→紫
-            [Color(hex: "FFB74D"), Color(hex: "FFB5C5")],  // 橙→粉
-            [Color(hex: "FF8A80"), Color(hex: "FFB5C5")],  // 珊瑚→粉
-            [Color(hex: "BA68C8"), Color(hex: "FFB5C5")],  // 紫→粉
-            [Color(hex: "81C784"), Color(hex: "C4A7D7")],  // 绿→紫
-            [Color(hex: "FFB5C5"), Color(hex: "FFB74D")],  // 粉→橙
-            [Color(hex: "C4A7D7"), Color(hex: "81C784")],  // 紫→绿
+            Color.motivationalPinkPurple,
+            Color.motivationalPinkOrange,
+            Color.motivationalCoralPurple,
+            Color.motivationalPurpleCoral,
+            Color.motivationalPurpleGreen,
+            Color.motivationalOrangePink,
+            Color.motivationalGreenPurple,
         ]
         
         let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
@@ -74,41 +74,44 @@ struct MotivationalCardView: View {
                 // 顶部装饰
                 HStack {
                     Image(systemName: currentQuote.category.icon)
-                        .font(.system(size: 16))
+                        .accessibilityHidden(true)
+                        .font(.system(size: AppConstants.IconSize.md))
                         .foregroundColor(.white.opacity(0.8))
                     
                     Text(currentQuote.category.rawValue)
-                        .font(.system(size: 12, weight: .medium))
+                        .font(.system(size: AppConstants.FontSize.caption, weight: .medium))
                         .foregroundColor(.white.opacity(0.8))
                     
                     Spacer()
                     
                     // 刷新按钮
-                    Button {
-                        refreshQuote()
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundColor(.white.opacity(0.8))
-                            .rotationEffect(.degrees(refreshRotation))
-                    }
+                   Button {
+                       refreshQuote()
+                   } label: {
+                       Image(systemName: "arrow.clockwise")
+                           .font(.system(size: AppConstants.FontSize.small, weight: .medium))
+                           .foregroundColor(.white.opacity(0.8))
+                           .rotationEffect(.degrees(refreshRotation))
+                   }
+                    .accessibilityLabel("换一条励志语录")
+                    .accessibilityHint("点击刷新显示新的励志语录")
                 }
                 
                 Spacer()
                 
                 // 语录文字
                 Text(currentQuote.text)
-                    .font(.system(size: 20, weight: .medium))
+                    .font(.system(size: AppConstants.FontSize.title3, weight: .medium))
                     .foregroundColor(.white)
                     .multilineTextAlignment(.center)
-                    .lineSpacing(6)
-                    .shadow(color: Color.black.opacity(0.1), radius: 2, x: 0, y: 1)
+                    .lineSpacing(AppConstants.LineSpacing.relaxed)
+                    .shadow(AppConstants.Shadow.light)
                     .padding(.horizontal, AppConstants.Spacing.sm)
                 
                 // 作者（如果有）
                 if let author = currentQuote.author {
                     Text("—— \(author)")
-                        .font(.system(size: 14, weight: .regular))
+                        .font(.system(size: AppConstants.FontSize.small, weight: .regular))
                         .foregroundColor(.white.opacity(0.8))
                         .padding(.top, AppConstants.Spacing.xs)
                 }
@@ -118,42 +121,47 @@ struct MotivationalCardView: View {
                 // 底部按钮
                 HStack(spacing: AppConstants.Spacing.lg) {
                     // 收藏按钮
-                    Button {
-                        toggleFavorite()
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: isFavorite ? "heart.fill" : "heart")
-                                .font(.system(size: 16))
-                                .scaleEffect(showBounce ? 1.3 : 1.0)
-                            Text(isFavorite ? "已收藏" : "收藏")
-                                .font(.system(size: 13))
-                        }
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        .background(Color.white.opacity(0.2))
-                        .cornerRadius(20)
-                    }
+                   Button {
+                       toggleFavorite()
+                   } label: {
+                       HStack(spacing: 6) {
+                           Image(systemName: isFavorite ? "heart.fill" : "heart")
+                               .font(.system(size: AppConstants.IconSize.md))
+                               .scaleEffect(showBounce ? 1.3 : 1.0)
+                           Text(isFavorite ? "已收藏" : "收藏")
+                               .font(.system(size: AppConstants.FontSize.footnote))
+                       }
+                       .foregroundColor(.white)
+                       .padding(.horizontal, 16)
+                       .padding(.vertical, 8)
+                       .background(Color.white.opacity(0.2))
+                       .cornerRadius(20)
+                   }
+                    .accessibilityLabel(isFavorite ? "已收藏" : "收藏")
+                    .accessibilityHint(isFavorite ? "点击取消收藏" : "点击收藏此语录")
                     
                     // 分享按钮
-                    ShareLink(item: shareText) {
-                        HStack(spacing: 6) {
-                            Image(systemName: "square.and.arrow.up")
-                                .font(.system(size: 14))
-                            Text("分享")
-                                .font(.system(size: 13))
-                        }
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        .background(Color.white.opacity(0.2))
-                        .cornerRadius(20)
-                    }
+                   ShareLink(item: shareText) {
+                       HStack(spacing: 6) {
+                           Image(systemName: "square.and.arrow.up")
+                               .font(.system(size: AppConstants.IconSize.sm))
+                           Text("分享")
+                               .font(.system(size: AppConstants.FontSize.footnote))
+                       }
+                       .foregroundColor(.white)
+                       .padding(.horizontal, 16)
+                       .padding(.vertical, 8)
+                       .background(Color.white.opacity(0.2))
+                       .cornerRadius(20)
+                   }
+                    .accessibilityLabel("分享语录")
                 }
             }
             .padding(AppConstants.Spacing.lg)
         }
         .frame(height: 200)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("每日励志卡片")
         .scaleEffect(cardAppeared ? 1 : 0.95)
         .opacity(cardAppeared ? 1 : 0)
         .onAppear {
@@ -163,9 +171,12 @@ struct MotivationalCardView: View {
                 cardAppeared = true
             }
         }
-        .onTapGesture {
-            refreshQuote()
+       .onTapGesture {
+           refreshQuote()
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("每日励志语录")
+        .accessibilityHint("双击可换一条语录")
     }
     
     // MARK: - 分享文本

@@ -38,9 +38,8 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
 
 // MARK: - 生活偏好设置视图
 struct LifestyleSettingsView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\\.modelContext) private var modelContext
+    @Environment(\\.dismiss) private var dismiss
     
     @Query private var userProfiles: [UserProfile]
     @StateObject private var locationManager = LocationManager()
@@ -62,11 +61,11 @@ struct LifestyleSettingsView: View {
     }
     
     private var backgroundColorAdaptive: Color {
-        colorScheme == .dark ? Color(.systemBackground) : Color.creamBackground
+        Color.creamBackground
     }
     
     private var cardBackgroundAdaptive: Color {
-        colorScheme == .dark ? Color(.secondarySystemBackground) : Color.cardBackground
+        Color.cardBackground
     }
     
     var body: some View {
@@ -219,7 +218,7 @@ struct LifestyleSettingsView: View {
                 if !regionType.isEmpty {
                     HStack {
                         Image(systemName: regionType == "北方" ? "snowflake" : "sun.max.fill")
-                            .font(.system(size: 24))
+                            .font(.system(size: AppConstants.IconSize.xxl))
                             .foregroundColor(regionType == "北方" ? .info : .lutealOrange)
                             .scaleEffect(showLocationAnimation ? 1.2 : 1.0)
                         
@@ -241,7 +240,7 @@ struct LifestyleSettingsView: View {
                 } else {
                     HStack {
                         Image(systemName: "questionmark.circle")
-                            .font(.system(size: 24))
+                            .font(.system(size: AppConstants.IconSize.xxl))
                             .foregroundColor(.textPlaceholder)
                         
                         Text("尚未设置地区")
@@ -410,7 +409,7 @@ struct LifestyleSettingsView: View {
     private func timePickerRow(icon: String, iconColor: Color, title: String, time: Binding<Date>) -> some View {
         HStack {
             Image(systemName: icon)
-                .font(.system(size: 20))
+                .font(.system(size: AppConstants.IconSize.xl))
                 .foregroundColor(iconColor)
                 .frame(width: 30)
             
@@ -485,8 +484,6 @@ struct WorkTypeCard: View {
     let isSelected: Bool
     let action: () -> Void
     
-    @Environment(\.colorScheme) private var colorScheme
-    
     var body: some View {
         Button(action: action) {
             VStack(spacing: AppConstants.Spacing.sm) {
@@ -496,7 +493,7 @@ struct WorkTypeCard: View {
                         .frame(width: 50, height: 50)
                     
                     Image(systemName: type.icon)
-                        .font(.system(size: 22))
+                        .font(.system(size: AppConstants.IconSize.xxl))
                         .foregroundColor(isSelected ? .white : .textSecondary)
                 }
                 
@@ -515,7 +512,7 @@ struct WorkTypeCard: View {
             .padding(.vertical, AppConstants.Spacing.md)
             .background(
                 RoundedRectangle(cornerRadius: AppConstants.CornerRadius.medium)
-                    .fill(isSelected ? Color.primaryPink.opacity(colorScheme == .dark ? 0.2 : 0.1) : Color.lightGrayBackground.opacity(colorScheme == .dark ? 0.3 : 1))
+                    .fill(isSelected ? Color.primaryPink.opacity(0.15) : Color.lightGrayBackground)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: AppConstants.CornerRadius.medium)

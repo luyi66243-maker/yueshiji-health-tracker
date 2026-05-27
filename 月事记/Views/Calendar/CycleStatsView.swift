@@ -59,7 +59,7 @@ struct CycleStatsView: View {
                     .font(.system(size: AppConstants.FontSize.caption, weight: .medium))
                     .foregroundColor(.follicularGreen)
                     .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
+                    .padding(.vertical, AppConstants.Spacing.xs)
                     .background(Color.follicularGreen.opacity(0.15))
                     .cornerRadius(AppConstants.CornerRadius.pill)
             }
@@ -96,18 +96,21 @@ struct CycleStatsView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("周期概览")
     }
     
     private func overviewItem(title: String, value: String, unit: String, color: Color) -> some View {
         VStack(spacing: 4) {
             Text(title)
+                .accessibilityHidden(true)
                 .font(.system(size: AppConstants.FontSize.caption))
                 .foregroundColor(.textSecondary)
             
             HStack(alignment: .lastTextBaseline, spacing: 2) {
                 Text(value)
-                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                    .font(.system(size: AppConstants.FontSize.title2, weight: .bold, design: .rounded))
                     .foregroundColor(color)
                 
                 Text(unit)
@@ -116,6 +119,8 @@ struct CycleStatsView: View {
             }
         }
         .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(title) \(value)\(unit)"))
     }
     
     // MARK: - 周期长度图表
@@ -137,10 +142,11 @@ struct CycleStatsView: View {
                             y: .value("天数", item.length)
                         )
                         .foregroundStyle(barColor(for: item.length))
-                        .cornerRadius(6)
+                        .cornerRadius(AppConstants.CornerRadius.small)
                         .annotation(position: .top) {
                             Text("\(item.length)")
-                                .font(.system(size: 10, weight: .medium))
+                                .accessibilityHidden(true)
+                                .font(.system(size: AppConstants.FontSize.tiny, weight: .medium))
                                 .foregroundColor(.textSecondary)
                         }
                     }
@@ -152,7 +158,8 @@ struct CycleStatsView: View {
                             .lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 3]))
                             .annotation(position: .trailing, alignment: .trailing) {
                                 Text("平均 \(avg)天")
-                                    .font(.system(size: 10))
+                                    .accessibilityHidden(true)
+                                    .font(.system(size: AppConstants.FontSize.tiny))
                                     .foregroundColor(.lavender)
                             }
                     }
@@ -177,10 +184,12 @@ struct CycleStatsView: View {
                 // 数据不足时的占位
                 VStack(spacing: AppConstants.Spacing.sm) {
                     Image(systemName: "chart.bar.fill")
-                        .font(.system(size: 40))
+                        .accessibilityHidden(true)
+                        .font(.system(size: AppConstants.FontSize.jumbo))
                         .foregroundColor(.primaryPink.opacity(0.3))
                     
                     Text("需要至少2条记录才能生成图表")
+                        .accessibilityHidden(true)
                         .font(.system(size: AppConstants.FontSize.caption))
                         .foregroundColor(.textPlaceholder)
                 }
@@ -191,7 +200,10 @@ struct CycleStatsView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("近期周期长度图表")
+        .accessibilityHint("展示最近几个周期的天数变化")
     }
     
     /// 创建图表数据
@@ -277,7 +289,9 @@ struct CycleStatsView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("详细数据")
     }
     
     /// 周期波动描述
@@ -300,9 +314,10 @@ struct CycleStatsView: View {
     private func statRow(icon: String, iconColor: Color, title: String, value: String) -> some View {
         HStack {
             Image(systemName: icon)
-                .font(.system(size: 20))
+                .accessibilityHidden(true)
+                .font(.system(size: AppConstants.FontSize.title3))
                 .foregroundColor(iconColor)
-                .frame(width: 28)
+                .frame(width: AppConstants.IconSize.display)
             
             Text(title)
                 .font(.system(size: AppConstants.FontSize.body))
@@ -314,7 +329,7 @@ struct CycleStatsView: View {
                 .font(.system(size: AppConstants.FontSize.body, weight: .medium))
                 .foregroundColor(.textSecondary)
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, AppConstants.Spacing.xs)
     }
     
     // MARK: - 常见症状统计
@@ -328,7 +343,8 @@ struct CycleStatsView: View {
             if viewModel.topSymptoms.isEmpty {
                 VStack(spacing: AppConstants.Spacing.sm) {
                     Image(systemName: "heart.text.square")
-                        .font(.system(size: 32))
+                        .accessibilityHidden(true)
+                        .font(.system(size: AppConstants.FontSize.display))
                         .foregroundColor(.primaryPink.opacity(0.3))
                     
                     Text("暂无症状记录")
@@ -348,7 +364,9 @@ struct CycleStatsView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("常见症状统计")
     }
     
     private func symptomRow(symptom: String, count: Int) -> some View {
@@ -364,10 +382,12 @@ struct CycleStatsView: View {
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     RoundedRectangle(cornerRadius: 4)
+                        .accessibilityHidden(true)
                         .fill(Color.lightGrayBackground)
                         .frame(height: 8)
                     
                     RoundedRectangle(cornerRadius: 4)
+                        .accessibilityHidden(true)
                         .fill(
                             LinearGradient(
                                 colors: [.primaryPink, .lavender],

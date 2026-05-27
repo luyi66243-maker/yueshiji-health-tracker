@@ -134,7 +134,7 @@ struct PeriodInfoView: View {
                         .font(.system(size: 14))
                 }
                 .padding()
-                .background(Color.white)
+                .background(Color.cardBackground)
                 .cornerRadius(AppConstants.CornerRadius.medium)
                 .overlay(
                     RoundedRectangle(cornerRadius: AppConstants.CornerRadius.medium)
@@ -154,7 +154,7 @@ struct PeriodInfoView: View {
                 .labelsHidden()
                 .environment(\.locale, Locale(identifier: "zh_CN"))
                 .padding()
-                .background(Color.white)
+                .background(Color.cardBackground)
                 .cornerRadius(AppConstants.CornerRadius.medium)
                 .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 4)
             }
@@ -192,7 +192,7 @@ struct PeriodInfoView: View {
                     
                     Divider()
                         .frame(height: 44)
-                        .background(Color.white)
+                        .background(Color.cardBackground)
                     
                     Button {
                         if cycleLength < AppConstants.Cycle.maxCycleLength {
@@ -209,7 +209,7 @@ struct PeriodInfoView: View {
                 }
             }
             .padding()
-            .background(Color.white)
+            .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.medium)
             
             Text("一般为21-45天，大多数人是28天")
@@ -249,7 +249,7 @@ struct PeriodInfoView: View {
                     
                     Divider()
                         .frame(height: 44)
-                        .background(Color.white)
+                        .background(Color.cardBackground)
                     
                     Button {
                         if periodLength < AppConstants.Cycle.maxPeriodLength {
@@ -266,7 +266,7 @@ struct PeriodInfoView: View {
                 }
             }
             .padding()
-            .background(Color.white)
+            .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.medium)
             
             Text("一般为2-10天，大多数人是5天")
@@ -352,7 +352,7 @@ struct FlowLevelCard: View {
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )) :
-                AnyView(Color.white)
+                AnyView(Color.cardBackground)
             )
             .cornerRadius(AppConstants.CornerRadius.medium)
             .overlay(

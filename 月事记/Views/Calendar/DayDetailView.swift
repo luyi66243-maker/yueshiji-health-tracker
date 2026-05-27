@@ -142,7 +142,7 @@ struct DayDetailView: View {
                 if let phase = phase {
                     HStack(spacing: 4) {
                         Image(systemName: phase.icon)
-                            .font(.system(size: 14))
+                            .font(.system(size: AppConstants.FontSize.small))
                         Text(phase.rawValue)
                             .font(.system(size: AppConstants.FontSize.caption, weight: .medium))
                     }
@@ -183,7 +183,8 @@ struct DayDetailView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .combine)
     }
     
     // MARK: - 经量选择
@@ -203,7 +204,9 @@ struct DayDetailView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("经量记录")
     }
     
     private func flowLevelButton(_ level: CycleFlowLevel) -> some View {
@@ -214,10 +217,10 @@ struct DayDetailView: View {
                 ZStack {
                     Circle()
                         .fill(flowLevel == level.rawValue ? Color.periodRed.opacity(0.2) : Color.lightGrayBackground)
-                        .frame(width: 56, height: 56)
+                        .frame(width: AppConstants.IconSize.splash, height: AppConstants.IconSize.splash)
                     
                     Image(systemName: level.icon)
-                        .font(.system(size: 24))
+                        .font(.system(size: AppConstants.FontSize.title2))
                         .foregroundColor(flowLevel == level.rawValue ? .periodRed : .textSecondary)
                 }
                 
@@ -227,9 +230,10 @@ struct DayDetailView: View {
             }
         }
         .frame(maxWidth: .infinity)
+        .accessibilityLabel(Text("经量\(level.rawValue)"))
+        .accessibilityHint(Text("点击选择此经量等级"))
+        .accessibilityAddTraits(flowLevel == level.rawValue ? .isSelected : [])
     }
-    
-    // MARK: - 心情评分
     
     private var moodSection: some View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.sm) {
@@ -246,7 +250,9 @@ struct DayDetailView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("今日心情")
     }
     
     private func moodButton(_ mood: MoodLevel) -> some View {
@@ -255,20 +261,21 @@ struct DayDetailView: View {
         } label: {
             VStack(spacing: 4) {
                 Text(mood.icon)
-                    .font(.system(size: 32))
+                    .font(.system(size: AppConstants.FontSize.display))
                     .opacity(moodScore == mood.rawValue ? 1.0 : 0.5)
                     .scaleEffect(moodScore == mood.rawValue ? 1.2 : 1.0)
                 
                 Text(mood.description)
-                    .font(.system(size: 10))
+                    .font(.system(size: AppConstants.FontSize.tiny))
                     .foregroundColor(moodScore == mood.rawValue ? .primaryPink : .textPlaceholder)
             }
             .frame(maxWidth: .infinity)
         }
         .animation(.spring(response: 0.3), value: moodScore)
+        .accessibilityLabel(Text("心情：\(mood.description)"))
+        .accessibilityHint(Text("点击选择此心情"))
+        .accessibilityAddTraits(moodScore == mood.rawValue ? .isSelected : [])
     }
-    
-    // MARK: - 症状选择
     
     private var symptomsSection: some View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.sm) {
@@ -288,7 +295,9 @@ struct DayDetailView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("症状记录")
     }
     
     private func symptomTag(_ symptom: String) -> some View {
@@ -311,9 +320,10 @@ struct DayDetailView: View {
                 )
                 .cornerRadius(AppConstants.CornerRadius.pill)
         }
+        .accessibilityLabel(Text(symptom))
+        .accessibilityHint(Text(selectedSymptoms.contains(symptom) ? "已选中，点击取消选择" : "点击选择此症状"))
+        .accessibilityAddTraits(selectedSymptoms.contains(symptom) ? .isSelected : [])
     }
-    
-    // MARK: - 备注
     
     private var notesSection: some View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.sm) {
@@ -331,7 +341,9 @@ struct DayDetailView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("备注")
     }
     
     // MARK: - 保存按钮
@@ -352,9 +364,9 @@ struct DayDetailView: View {
             .primaryButtonStyle()
         }
         .disabled(isSaved)
+        .accessibilityLabel(Text(isSaved ? "已保存" : "保存记录"))
+        .accessibilityHint(Text(isSaved ? "记录已保存成功" : "保存今日的心情、症状和备注"))
     }
-    
-    // MARK: - 方法
     
     /// 加载已有记录
     private func loadExistingLog() {

@@ -133,7 +133,7 @@ struct BasicInfoView: View {
             TextField("请输入你的昵称", text: $nickname)
                 .font(.system(size: AppConstants.FontSize.body))
                 .padding()
-                .background(Color.white)
+                .background(Color.cardBackground)
                 .cornerRadius(AppConstants.CornerRadius.medium)
                 .overlay(
                     RoundedRectangle(cornerRadius: AppConstants.CornerRadius.medium)
@@ -161,7 +161,7 @@ struct BasicInfoView: View {
                         .foregroundColor(.primaryPink)
                 }
                 .padding()
-                .background(Color.white)
+                .background(Color.cardBackground)
                 .cornerRadius(AppConstants.CornerRadius.medium)
                 .overlay(
                     RoundedRectangle(cornerRadius: AppConstants.CornerRadius.medium)
@@ -179,7 +179,7 @@ struct BasicInfoView: View {
                 .datePickerStyle(.wheel)
                 .labelsHidden()
                 .environment(\.locale, Locale(identifier: "zh_CN"))
-                .background(Color.white)
+                .background(Color.cardBackground)
                 .cornerRadius(AppConstants.CornerRadius.medium)
             }
         }
@@ -212,7 +212,7 @@ struct BasicInfoView: View {
             }
         }
         .padding()
-        .background(Color.white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
     }
     
@@ -243,7 +243,7 @@ struct BasicInfoView: View {
             }
         }
         .padding()
-        .background(Color.white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
     }
     
@@ -277,7 +277,7 @@ struct BasicInfoView: View {
             }
         }
         .padding()
-        .background(Color.white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
     }
     
@@ -351,7 +351,7 @@ struct HealthGoalCard: View {
             .background(
                 isSelected ?
                 AnyView(Color.primaryGradient) :
-                AnyView(Color.white)
+                AnyView(Color.cardBackground)
             )
             .cornerRadius(AppConstants.CornerRadius.medium)
             .overlay(

@@ -82,7 +82,7 @@ struct ExerciseRecommendView: View {
                     .frame(width: 80, height: 80)
                 
                 Image(systemName: currentPhase.icon)
-                    .font(.system(size: 36))
+                    .font(.system(size: AppConstants.FontSize.display))
                     .foregroundColor(currentPhase.color)
             }
             
@@ -138,7 +138,7 @@ struct ExerciseRecommendView: View {
                     .frame(width: 56, height: 56)
                 
                 Image(systemName: exercise.icon)
-                    .font(.system(size: 24))
+                    .font(.system(size: AppConstants.FontSize.title2))
                     .foregroundColor(currentPhase.color)
             }
             
@@ -157,27 +157,27 @@ struct ExerciseRecommendView: View {
                     // 时长
                     HStack(spacing: 4) {
                         Image(systemName: "clock")
-                            .font(.system(size: 10))
+                            .font(.system(size: AppConstants.FontSize.tiny))
                         Text(exercise.duration)
-                            .font(.system(size: 11))
+                            .font(.system(size: AppConstants.FontSize.micro))
                     }
                     .foregroundColor(.textPlaceholder)
                     
                     // 强度
                     HStack(spacing: 4) {
                         Image(systemName: "bolt")
-                            .font(.system(size: 10))
+                            .font(.system(size: AppConstants.FontSize.tiny))
                         Text(exercise.intensity)
-                            .font(.system(size: 11))
+                            .font(.system(size: AppConstants.FontSize.micro))
                     }
                     .foregroundColor(.textPlaceholder)
                     
                     // 适合心情
                     HStack(spacing: 4) {
                         Image(systemName: "heart")
-                            .font(.system(size: 10))
+                            .font(.system(size: AppConstants.FontSize.tiny))
                         Text(exercise.suitableMood)
-                            .font(.system(size: 11))
+                            .font(.system(size: AppConstants.FontSize.micro))
                     }
                     .foregroundColor(.textPlaceholder)
                 }
@@ -188,7 +188,7 @@ struct ExerciseRecommendView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
-        .shadow(color: Color.black.opacity(0.03), radius: 4, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.light)
     }
     
     // MARK: - 注意事项
@@ -210,7 +210,7 @@ struct ExerciseRecommendView: View {
                         HStack(alignment: .top, spacing: AppConstants.Spacing.sm) {
                             Image(systemName: "xmark.circle.fill")
                                 .foregroundColor(.error.opacity(0.7))
-                                .font(.system(size: 14))
+                                .font(.system(size: AppConstants.FontSize.small))
                             
                             Text(warning.text)
                                 .font(.system(size: AppConstants.FontSize.caption))
@@ -430,7 +430,7 @@ struct PhaseExerciseCard: View {
         Button(action: onTap) {
             HStack(spacing: AppConstants.Spacing.md) {
                 Image(systemName: phase.icon)
-                    .font(.system(size: 24))
+                    .font(.system(size: AppConstants.FontSize.title2))
                     .foregroundColor(phase.color)
                     .frame(width: 40)
                 
@@ -442,7 +442,7 @@ struct PhaseExerciseCard: View {
                         
                         if isCurrentPhase {
                             Text("当前")
-                                .font(.system(size: 10))
+                                .font(.system(size: AppConstants.FontSize.tiny))
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)

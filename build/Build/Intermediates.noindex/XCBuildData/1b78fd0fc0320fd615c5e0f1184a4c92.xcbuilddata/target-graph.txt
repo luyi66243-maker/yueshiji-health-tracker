@@ -1,2 +1,0 @@
-Target dependency graph (1 target)
-Target '月事记' in project '月事记' (no dependencies)

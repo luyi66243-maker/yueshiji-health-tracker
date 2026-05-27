@@ -6,7 +6,6 @@ import LocalAuthentication
 struct SettingsView: View {
     
     @Environment(\.modelContext) private var modelContext
-    @Environment(\.colorScheme) private var colorScheme
     
     @Query private var userProfiles: [UserProfile]
     @Query private var cycleRecords: [CycleRecord]
@@ -233,7 +232,7 @@ struct SettingsView: View {
                     Spacer()
                     
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 14))
+                        .font(.system(size: AppConstants.IconSize.sm))
                         .foregroundColor(.textPlaceholder)
                 }
             }
@@ -282,7 +281,7 @@ struct SettingsView: View {
                     Spacer()
                     
                     Image(systemName: "arrow.up.right")
-                        .font(.system(size: 12))
+                        .font(.system(size: AppConstants.IconSize.xs))
                         .foregroundColor(.textPlaceholder)
                 }
             }
@@ -418,7 +417,7 @@ struct SettingsSectionHeader: View {
         HStack(spacing: AppConstants.Spacing.xs) {
             Image(systemName: icon)
                 .foregroundColor(.primaryPink)
-                .font(.system(size: 12))
+                .font(.system(size: AppConstants.IconSize.xs))
             Text(title)
         }
     }

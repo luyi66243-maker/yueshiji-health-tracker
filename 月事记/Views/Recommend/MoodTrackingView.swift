@@ -159,7 +159,7 @@ struct MoodTrackingView: View {
         }) {
             VStack(spacing: AppConstants.Spacing.xs) {
                 Image(systemName: mood.icon)
-                    .font(.system(size: 32))
+                    .font(.system(size: AppConstants.IconSize.hero))
                     .foregroundColor(selectedMood == mood ? mood.color : .textSecondary)
                     .scaleEffect(selectedMood == mood && animateMood ? 1.3 : 1.0)
                 
@@ -241,7 +241,7 @@ struct MoodTrackingView: View {
                     AxisValueLabel {
                         if let score = value.as(Int.self) {
                             Text(MoodType.from(score: score).name)
-                                .font(.system(size: 10))
+                                .font(.system(size: AppConstants.FontSize.tiny))
                         }
                     }
                 }
@@ -289,7 +289,7 @@ struct MoodTrackingView: View {
                         .fill(phase.color.opacity(0.3))
                         .frame(width: 10, height: 10)
                     Text(phase.rawValue)
-                        .font(.system(size: 10))
+                        .font(.system(size: AppConstants.FontSize.tiny))
                         .foregroundColor(.textSecondary)
                 }
             }
@@ -300,7 +300,7 @@ struct MoodTrackingView: View {
     private var emptyChartPlaceholder: some View {
         VStack(spacing: AppConstants.Spacing.md) {
             Image(systemName: "heart.text.square")
-                .font(.system(size: 56))
+                .font(.system(size: AppConstants.IconSize.splash))
                 .foregroundStyle(
                     LinearGradient(
                         colors: [.lavender.opacity(0.6), .primaryPink.opacity(0.6)],

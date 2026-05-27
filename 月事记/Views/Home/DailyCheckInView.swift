@@ -85,11 +85,13 @@ struct DailyCheckInView: View {
             .background(Color.creamBackground.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button("取消") {
-                        dismiss()
-                    }
-                    .foregroundColor(.primaryPink)
+               ToolbarItem(placement: .navigationBarLeading) {
+                   Button("取消") {
+                       dismiss()
+                   }
+                   .foregroundColor(.primaryPink)
+                    .accessibilityLabel("取消打卡")
+                    .accessibilityHint("关闭打卡页面，不保存")
                 }
             }
         }
@@ -104,11 +106,11 @@ struct DailyCheckInView: View {
     private var greetingSection: some View {
         VStack(spacing: AppConstants.Spacing.sm) {
             Text("今天过得怎么样呀~ ✨")
-                .font(.system(size: 24, weight: .bold))
+                .font(.system(size: AppConstants.FontSize.title2, weight: .bold))
                 .foregroundColor(.textPrimary)
             
             Text(todayDateString)
-                .font(.system(size: 14))
+                .font(.system(size: AppConstants.FontSize.small))
                 .foregroundColor(.textSecondary)
         }
         .frame(maxWidth: .infinity)
@@ -120,39 +122,43 @@ struct DailyCheckInView: View {
     private var yesterdayExerciseSection: some View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.sm) {
             HStack {
-                Text("🏃‍♀️")
-                    .font(.system(size: 20))
-                Text("你昨天运动了！要补充记录一下运动时长吗？")
-                    .font(.system(size: 14))
+                   Text("🏃‍♀️")
+                       .font(.system(size: AppConstants.FontSize.title3))
+                       .accessibilityHidden(true)
+                   Text("你昨天运动了！要补充记录一下运动时长吗？")
+                        .font(.system(size: AppConstants.FontSize.small))
                     .foregroundColor(.textPrimary)
             }
             
             if showYesterdayExerciseInput {
                 HStack {
                     Text("昨日运动时长")
-                        .font(.system(size: 14))
+                        .font(.system(size: AppConstants.FontSize.small))
                         .foregroundColor(.textSecondary)
                     
                     Spacer()
                     
-                    Stepper(value: $yesterdayExerciseHours, in: 0.5...5.0, step: 0.5) {
-                        Text("\(yesterdayExerciseHours, specifier: "%.1f") 小时")
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundColor(.primaryPink)
-                    }
-                    .tint(.primaryPink)
+                   Stepper(value: $yesterdayExerciseHours, in: 0.5...5.0, step: 0.5) {
+                       Text("\(yesterdayExerciseHours, specifier: "%.1f") 小时")
+                           .font(.system(size: AppConstants.FontSize.small, weight: .medium))
+                           .foregroundColor(.primaryPink)
+                   }
+                   .tint(.primaryPink)
+                    .accessibilityLabel("昨日运动时长")
                 }
                 .padding(.top, AppConstants.Spacing.xs)
             } else {
-                Button {
-                    withAnimation {
-                        showYesterdayExerciseInput = true
-                    }
-                } label: {
-                    Text("点击补录")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundColor(.primaryPink)
-                }
+               Button {
+                   withAnimation {
+                       showYesterdayExerciseInput = true
+                   }
+               } label: {
+                   Text("点击补录")
+                       .font(.system(size: AppConstants.FontSize.small, weight: .medium))
+                       .foregroundColor(.primaryPink)
+               }
+                .accessibilityLabel("补录昨日运动时长")
+                .accessibilityHint("点击展开运动时长输入")
             }
         }
         .padding(AppConstants.Spacing.md)
@@ -165,7 +171,7 @@ struct DailyCheckInView: View {
     private var activitySelectionSection: some View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
             Text("今天做了什么？")
-                .font(.system(size: 16, weight: .semibold))
+                .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                 .foregroundColor(.textPrimary)
             
             FlowLayout(spacing: 10) {
@@ -191,20 +197,22 @@ struct DailyCheckInView: View {
                 // 运动时长
                 if hasExerciseActivity {
                     HStack {
-                        Image(systemName: "figure.run")
-                            .foregroundColor(.follicularGreen)
-                        Text("运动时长")
-                            .font(.system(size: 14))
+                       Image(systemName: "figure.run")
+                           .foregroundColor(.follicularGreen)
+                            .accessibilityHidden(true)
+                       Text("运动时长")
+                            .font(.system(size: AppConstants.FontSize.small))
                             .foregroundColor(.textPrimary)
                         
                         Spacer()
                         
-                        Stepper(value: $exerciseHours, in: 0.5...5.0, step: 0.5) {
-                            Text("\(exerciseHours, specifier: "%.1f") 小时")
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundColor(.follicularGreen)
-                        }
-                        .tint(.follicularGreen)
+                       Stepper(value: $exerciseHours, in: 0.5...5.0, step: 0.5) {
+                           Text("\(exerciseHours, specifier: "%.1f") 小时")
+                               .font(.system(size: AppConstants.FontSize.small, weight: .medium))
+                               .foregroundColor(.follicularGreen)
+                       }
+                       .tint(.follicularGreen)
+                        .accessibilityLabel("运动时长")
                     }
                     .padding(AppConstants.Spacing.md)
                     .background(Color.follicularGreen.opacity(0.1))
@@ -214,20 +222,22 @@ struct DailyCheckInView: View {
                 // 加班时长
                 if hasOvertimeActivity {
                     HStack {
-                        Image(systemName: "briefcase.fill")
-                            .foregroundColor(.lutealOrange)
-                        Text("加班时长")
-                            .font(.system(size: 14))
+                       Image(systemName: "briefcase.fill")
+                           .foregroundColor(.lutealOrange)
+                            .accessibilityHidden(true)
+                       Text("加班时长")
+                            .font(.system(size: AppConstants.FontSize.small))
                             .foregroundColor(.textPrimary)
                         
                         Spacer()
                         
-                        Stepper(value: $overtimeHours, in: 0.5...6.0, step: 0.5) {
-                            Text("\(overtimeHours, specifier: "%.1f") 小时")
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundColor(.lutealOrange)
-                        }
-                        .tint(.lutealOrange)
+                       Stepper(value: $overtimeHours, in: 0.5...6.0, step: 0.5) {
+                           Text("\(overtimeHours, specifier: "%.1f") 小时")
+                               .font(.system(size: AppConstants.FontSize.small, weight: .medium))
+                               .foregroundColor(.lutealOrange)
+                       }
+                       .tint(.lutealOrange)
+                        .accessibilityLabel("加班时长")
                     }
                     .padding(AppConstants.Spacing.md)
                     .background(Color.lutealOrange.opacity(0.1))
@@ -242,7 +252,7 @@ struct DailyCheckInView: View {
     private var sleepQualitySection: some View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
             Text("昨晚睡得好吗？")
-                .font(.system(size: 16, weight: .semibold))
+                .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                 .foregroundColor(.textPrimary)
             
             HStack(spacing: 0) {
@@ -266,15 +276,17 @@ struct DailyCheckInView: View {
     private var notesSection: some View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.sm) {
             Text("还有什么想记录的~")
-                .font(.system(size: 14))
+                .font(.system(size: AppConstants.FontSize.small))
                 .foregroundColor(.textSecondary)
             
-            TextField("备注（可选）", text: $notes, axis: .vertical)
-                .font(.system(size: 14))
-                .padding(AppConstants.Spacing.md)
-                .background(Color.white)
-                .cornerRadius(AppConstants.CornerRadius.medium)
-                .lineLimit(3...5)
+           TextField("备注（可选）", text: $notes, axis: .vertical)
+               .font(.system(size: AppConstants.FontSize.small))
+               .padding(AppConstants.Spacing.md)
+               .background(Color.cardBackground)
+               .cornerRadius(AppConstants.CornerRadius.medium)
+               .lineLimit(3...5)
+                .accessibilityLabel("备注")
+                .accessibilityHint("可选，输入今日额外记录")
         }
     }
     
@@ -285,10 +297,10 @@ struct DailyCheckInView: View {
             saveCheckIn()
         } label: {
             Text("打卡完成~ ✨")
-                .font(.system(size: 18, weight: .bold))
+                .font(.system(size: AppConstants.FontSize.headline, weight: .bold))
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
-                .frame(height: 54)
+                .frame(height: AppConstants.ButtonHeight.large)
                 .background(
                     LinearGradient(
                         colors: [.primaryPink, .lavender],
@@ -298,8 +310,10 @@ struct DailyCheckInView: View {
                 )
                 .cornerRadius(AppConstants.CornerRadius.large)
         }
-        .padding(.top, AppConstants.Spacing.md)
-        .padding(.bottom, AppConstants.Spacing.lg)
+       .padding(.top, AppConstants.Spacing.md)
+       .padding(.bottom, AppConstants.Spacing.lg)
+        .accessibilityLabel("打卡完成")
+        .accessibilityHint("保存今日打卡记录")
     }
     
     // MARK: - 辅助方法
@@ -374,22 +388,25 @@ struct ActivityTagButton: View {
     var body: some View {
         Button(action: action) {
             Text(option.displayText)
-                .font(.system(size: 14))
+                .font(.system(size: AppConstants.FontSize.small))
                 .foregroundColor(isSelected ? .white : .textPrimary)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
                 .background(
                     RoundedRectangle(cornerRadius: 20)
-                        .fill(isSelected ? Color.primaryPink : Color.white)
+                        .fill(isSelected ? Color.primaryPink : Color.cardBackground)
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(isSelected ? Color.clear : Color.divider, lineWidth: 1)
                 )
         }
-        .buttonStyle(PlainButtonStyle())
-        .scaleEffect(isSelected ? 1.02 : 1.0)
-        .animation(.spring(response: 0.3), value: isSelected)
+       .buttonStyle(PlainButtonStyle())
+       .scaleEffect(isSelected ? 1.02 : 1.0)
+       .animation(.spring(response: 0.3), value: isSelected)
+        .accessibilityLabel(option.displayText)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -403,12 +420,13 @@ struct SleepQualityButton: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 4) {
-                Text(quality.emoji)
-                    .font(.system(size: 28))
-                    .scaleEffect(isSelected ? 1.2 : 1.0)
-                
-                Text(quality.description)
-                    .font(.system(size: 11))
+               Text(quality.emoji)
+                   .font(.system(size: AppConstants.IconSize.xxl))
+                   .scaleEffect(isSelected ? 1.2 : 1.0)
+                    .accessibilityHidden(true)
+               
+               Text(quality.description)
+                    .font(.system(size: AppConstants.FontSize.micro))
                     .foregroundColor(isSelected ? .primaryPink : .textSecondary)
             }
             .frame(maxWidth: .infinity)
@@ -418,8 +436,12 @@ struct SleepQualityButton: View {
                     .fill(isSelected ? Color.primaryPink.opacity(0.15) : Color.clear)
             )
         }
-        .buttonStyle(PlainButtonStyle())
-        .animation(.spring(response: 0.3), value: isSelected)
+       .buttonStyle(PlainButtonStyle())
+       .animation(.spring(response: 0.3), value: isSelected)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("睡眠质量：\(quality.description)")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityAddTraits(.isButton)
     }
 }
 

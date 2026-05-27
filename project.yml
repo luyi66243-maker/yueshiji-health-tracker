@@ -22,9 +22,22 @@ targets:
         type: group
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.yueshiji.app
+      MARKETING_VERSION: "1.0"
+      CURRENT_PROJECT_VERSION: "3"
       INFOPLIST_KEY_CFBundleDisplayName: 月事记
+      INFOPLIST_KEY_CFBundleShortVersionString: "1.0"
+      INFOPLIST_KEY_CFBundleVersion: "3"
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-      DEVELOPMENT_TEAM: "bbe6a826-a2e4-47bf-9445-e30be80d5f88"
-      CODE_SIGN_IDENTITY: "-"
-      CODE_SIGNING_REQUIRED: NO
-      CODE_SIGNING_ALLOWED: NO
+      INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "用于自动识别南北方地区并提供更准确的健康建议，你也可手动选择地区。"
+      DEVELOPMENT_TEAM: "26M652YW3Q"
+      CODE_SIGN_STYLE: Automatic
+
+schemes:
+  月事记:
+    build:
+      targets:
+        月事记: all
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -107,7 +107,7 @@ struct WellnessHubView: View {
                         .font(.system(size: AppConstants.FontSize.caption))
                         .foregroundColor(.textSecondary)
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 10))
+                        .font(.system(size: AppConstants.FontSize.tiny))
                         .foregroundColor(.textPlaceholder)
                 }
             }
@@ -122,12 +122,12 @@ struct WellnessHubView: View {
         }) {
             VStack(spacing: 4) {
                 Image(systemName: mood.icon)
-                    .font(.system(size: 24))
+                    .font(.system(size: AppConstants.FontSize.title2))
                     .foregroundColor(selectedQuickMood == mood ? mood.color : .textSecondary)
                     .scaleEffect(selectedQuickMood == mood && animateMoodButton ? 1.2 : 1.0)
                 
                 Text(mood.name)
-                    .font(.system(size: 10))
+                    .font(.system(size: AppConstants.FontSize.tiny))
                     .foregroundColor(selectedQuickMood == mood ? mood.color : .textPlaceholder)
             }
             .frame(maxWidth: .infinity)
@@ -177,8 +177,8 @@ struct WellnessHubView: View {
                     icon: "leaf.circle.fill",
                     title: "中医调理",
                     subtitle: "传统智慧，温柔呵护身心",
-                    color: Color(hex: "A0826D"),
-                    backgroundColor: Color(hex: "F5EBE0")
+                    color: .tcmBrown,
+                    backgroundColor: .sandBackground
                 )
             }
             .buttonStyle(PlainButtonStyle())
@@ -189,8 +189,8 @@ struct WellnessHubView: View {
                     icon: "headphones",
                     title: "音乐疗愈",
                     subtitle: "用音乐治愈心灵~",
-                    color: Color(hex: "6C5CE7"),
-                    backgroundColor: Color(hex: "E8E4F8")
+                    color: .accentPurple,
+                    backgroundColor: .lightPurpleBg
                 )
             }
             .buttonStyle(PlainButtonStyle())
@@ -201,8 +201,8 @@ struct WellnessHubView: View {
                     icon: "sparkles",
                     title: "疗愈小屋",
                     subtitle: "你值得被温柔以待~",
-                    color: Color(hex: "FF8FAB"),
-                    backgroundColor: Color(hex: "FFF0F5")
+                    color: .warmPink,
+                    backgroundColor: .lightPinkPurpleBg
                 )
             }
             .buttonStyle(PlainButtonStyle())
@@ -219,7 +219,7 @@ struct WellnessHubView: View {
                     .frame(width: 56, height: 56)
                 
                 Image(systemName: icon)
-                    .font(.system(size: 24))
+                    .font(.system(size: AppConstants.FontSize.title2))
                     .foregroundColor(color)
             }
             
@@ -238,13 +238,13 @@ struct WellnessHubView: View {
             Spacer()
             
             Image(systemName: "chevron.right")
-                .font(.system(size: 14))
+                .font(.system(size: AppConstants.FontSize.small))
                 .foregroundColor(.textPlaceholder)
         }
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
-        .shadow(color: Color.black.opacity(0.03), radius: 4, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.light)
     }
     
     // MARK: - 当前阶段小贴士
@@ -262,7 +262,7 @@ struct WellnessHubView: View {
                 ForEach(phaseTips, id: \.self) { tip in
                     HStack(alignment: .top, spacing: AppConstants.Spacing.sm) {
                         Image(systemName: "checkmark.circle.fill")
-                            .font(.system(size: 14))
+                            .font(.system(size: AppConstants.FontSize.small))
                             .foregroundColor(currentPhase.color)
                         
                         Text(tip)

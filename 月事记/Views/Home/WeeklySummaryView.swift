@@ -20,7 +20,7 @@ struct WeeklySummaryView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
+                VStack(spacing: AppConstants.Spacing.lg) {
                     if isLoading {
                         loadingView
                     } else if let summary = summary {
@@ -62,38 +62,41 @@ struct WeeklySummaryView: View {
     
     @ViewBuilder
     private func headerSection(summary: WeeklySummary) -> some View {
-        VStack(spacing: 12) {
+        VStack(spacing: AppConstants.Spacing.sm) {
             // 装饰图标
-            HStack(spacing: 8) {
+            HStack(spacing: AppConstants.Spacing.sm) {
                 Image(systemName: "sparkles")
+                    .accessibilityHidden(true)
                     .foregroundColor(.primaryPink)
                 Text("本周小结")
                     .font(.title2)
                     .fontWeight(.bold)
                     .foregroundColor(.textPrimary)
                 Image(systemName: "sparkles")
+                    .accessibilityHidden(true)
                     .foregroundColor(.lavender)
             }
             
             // 日期范围
             Text(summary.dateRangeDescription)
+                .accessibilityAddTraits(.isSummaryElement)
                 .font(.subheadline)
                 .foregroundColor(.textSecondary)
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, AppConstants.Spacing.sm)
     }
     
     // MARK: - 一周数据总览
     
     @ViewBuilder
     private func statsOverviewSection(summary: WeeklySummary) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
             Text("本周数据")
                 .font(.headline)
                 .foregroundColor(.textPrimary)
             
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
+                HStack(spacing: AppConstants.Spacing.sm) {
                     // 加班天数/时长
                     statsCard(
                         icon: "briefcase.fill",
@@ -124,7 +127,7 @@ struct WeeklySummaryView: View {
                     // 疲劳度
                     fatigueCard(summary: summary)
                 }
-                .padding(.horizontal, 4)
+                .padding(.horizontal, AppConstants.Spacing.xs)
             }
         }
     }
@@ -137,7 +140,7 @@ struct WeeklySummaryView: View {
         value: String,
         subtitle: String
     ) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: AppConstants.Spacing.sm) {
             // 图标
             Image(systemName: icon)
                 .font(.title2)
@@ -162,7 +165,9 @@ struct WeeklySummaryView: View {
         .frame(width: 90, height: 120)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
-        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text("\(title)：\(value)，\(subtitle)"))
     }
     
     @ViewBuilder
@@ -170,7 +175,7 @@ struct WeeklySummaryView: View {
         let fatigueLevel = summary.fatigueLevelEnum
         let color = Color(hex: fatigueLevel.colorHex)
         
-        VStack(spacing: 8) {
+        VStack(spacing: AppConstants.Spacing.sm) {
             // 图标
             Image(systemName: "battery.100")
                 .font(.title2)
@@ -189,7 +194,7 @@ struct WeeklySummaryView: View {
             Text(fatigueLevel.rawValue)
                 .font(.caption2)
                 .foregroundColor(.white)
-                .padding(.horizontal, 8)
+                .padding(.horizontal, AppConstants.Spacing.sm)
                 .padding(.vertical, 2)
                 .background(color)
                 .cornerRadius(AppConstants.CornerRadius.small)
@@ -197,23 +202,26 @@ struct WeeklySummaryView: View {
         .frame(width: 90, height: 120)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
-        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text("疲劳度：\(fatigueLevel.rawValue)"))
     }
     
     // MARK: - 个性化建议列表
     
     @ViewBuilder
     private func suggestionsSection(summary: WeeklySummary) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
             HStack {
                 Image(systemName: "lightbulb.fill")
+                    .accessibilityHidden(true)
                     .foregroundColor(.warning)
                 Text("给你的小建议")
                     .font(.headline)
                     .foregroundColor(.textPrimary)
             }
             
-            VStack(spacing: 12) {
+            VStack(spacing: AppConstants.Spacing.sm) {
                 ForEach(Array(summary.suggestions.enumerated()), id: \.offset) { index, suggestion in
                     suggestionCard(suggestion: suggestion, index: index)
                 }
@@ -228,17 +236,19 @@ struct WeeklySummaryView: View {
         let color = colors[index % colors.count]
         let icon = icons[index % icons.count]
         
-        HStack(spacing: 12) {
+        HStack(spacing: AppConstants.Spacing.sm) {
             // 左侧彩色竖条
             RoundedRectangle(cornerRadius: 2)
+                .accessibilityHidden(true)
                 .fill(color)
                 .frame(width: 4)
             
             // 图标
             Image(systemName: icon)
+                .accessibilityHidden(true)
                 .font(.body)
                 .foregroundColor(color)
-                .frame(width: 24)
+                .frame(width: AppConstants.IconSize.xxl)
             
             // 建议文字
             Text(suggestion)
@@ -251,13 +261,13 @@ struct WeeklySummaryView: View {
         .padding(12)
         .background(color.opacity(0.1))
         .cornerRadius(AppConstants.CornerRadius.medium)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text("建议\(index + 1)：\(suggestion)"))
     }
-    
-    // MARK: - 鼓励语区域
     
     @ViewBuilder
     private func encouragementSection(summary: WeeklySummary) -> some View {
-        VStack(spacing: 16) {
+        VStack(spacing: AppConstants.Spacing.md) {
             // 鼓励语
             Text(summary.encouragement)
                 .font(.body)
@@ -267,18 +277,20 @@ struct WeeklySummaryView: View {
                 .padding(.horizontal, 20)
             
             // 装饰文字
-            HStack(spacing: 8) {
+            HStack(spacing: AppConstants.Spacing.sm) {
                 Image(systemName: "heart.fill")
+                    .accessibilityHidden(true)
                     .foregroundColor(.white.opacity(0.8))
                 Text("你很棒！")
                     .font(.headline)
                     .foregroundColor(.white)
                 Image(systemName: "heart.fill")
+                    .accessibilityHidden(true)
                     .foregroundColor(.white.opacity(0.8))
             }
         }
-        .padding(.vertical, 24)
-        .padding(.horizontal, 16)
+        .padding(.vertical, AppConstants.Spacing.lg)
+        .padding(.horizontal, AppConstants.Spacing.md)
         .frame(maxWidth: .infinity)
         .background(
             LinearGradient(
@@ -288,14 +300,16 @@ struct WeeklySummaryView: View {
             )
         )
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: .primaryPink.opacity(0.3), radius: 8, x: 0, y: 4)
+        .shadow(AppConstants.Shadow.elevated)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text("鼓励语：\(summary.encouragement)"))
     }
     
     // MARK: - 加载视图
     
     @ViewBuilder
     private var loadingView: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: AppConstants.Spacing.md) {
             ProgressView()
                 .scaleEffect(1.2)
             Text("正在生成周报...")
@@ -304,15 +318,18 @@ struct WeeklySummaryView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.vertical, 100)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("正在生成周报，请稍候")
     }
     
     // MARK: - 空状态视图
     
     @ViewBuilder
     private var emptyStateView: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: AppConstants.Spacing.md) {
             Image(systemName: "doc.text.magnifyingglass")
-                .font(.system(size: 48))
+                .accessibilityHidden(true)
+                .font(.system(size: AppConstants.IconSize.jumbo))
                 .foregroundColor(.textPlaceholder)
             
             Text("暂无数据")
@@ -325,6 +342,8 @@ struct WeeklySummaryView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.vertical, 100)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("暂无数据，快去记录你的每日活动吧")
     }
     
     // MARK: - 生成周报

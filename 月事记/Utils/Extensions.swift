@@ -178,14 +178,14 @@ extension View {
     func cardStyle(padding: CGFloat = AppConstants.Spacing.md) -> some View {
         self
             .padding(padding)
-            .background(Color(.secondarySystemBackground))
+            .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.large)
-            .shadow(color: Color.black.opacity(0.05), radius: 5, x: 0, y: 2)
+            .shadow(AppConstants.Shadow.card)
     }
     
     /// 应用统一阴影样式
     func standardShadow() -> some View {
-        self.shadow(color: Color.black.opacity(0.05), radius: 5, x: 0, y: 2)
+        self.shadow(AppConstants.Shadow.card)
     }
     
     /// 应用圆角边框
@@ -203,7 +203,7 @@ extension View {
             .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
-            .frame(height: 50)
+            .frame(height: AppConstants.ButtonHeight.standard)
             .background(Color.primaryGradient)
             .cornerRadius(AppConstants.CornerRadius.large)
     }
@@ -214,7 +214,7 @@ extension View {
             .font(.system(size: AppConstants.FontSize.body, weight: .medium))
             .foregroundColor(.primaryPink)
             .frame(maxWidth: .infinity)
-            .frame(height: 50)
+            .frame(height: AppConstants.ButtonHeight.standard)
             .background(Color.primaryPink.opacity(0.1))
             .cornerRadius(AppConstants.CornerRadius.large)
     }
@@ -376,7 +376,7 @@ struct EmptyStateView: View {
     var body: some View {
         VStack(spacing: AppConstants.Spacing.md) {
             Image(systemName: icon)
-                .font(.system(size: 60))
+                .font(.system(size: AppConstants.IconSize.emptyState))
                 .foregroundStyle(
                     LinearGradient(
                         colors: [.primaryPink.opacity(0.6), .lavender.opacity(0.6)],

@@ -72,7 +72,7 @@ struct KnowledgeListView: View {
         HStack(spacing: AppConstants.Spacing.sm) {
             Image(systemName: "magnifyingglass")
                 .foregroundColor(.textPlaceholder)
-                .font(.system(size: 16))
+                .font(.system(size: AppConstants.FontSize.body))
             
             TextField("搜索知识文章...", text: $searchText)
                 .font(.system(size: AppConstants.FontSize.body))
@@ -82,7 +82,7 @@ struct KnowledgeListView: View {
                 Button(action: { searchText = "" }) {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundColor(.textPlaceholder)
-                        .font(.system(size: 16))
+                        .font(.system(size: AppConstants.FontSize.body))
                 }
             }
         }
@@ -137,7 +137,7 @@ struct KnowledgeListView: View {
         }) {
             Image(systemName: showFavoritesOnly ? "heart.fill" : "heart")
                 .foregroundColor(showFavoritesOnly ? .coralAccent : .textSecondary)
-                .font(.system(size: 18))
+                .font(.system(size: AppConstants.FontSize.headline))
         }
     }
     
@@ -163,7 +163,7 @@ struct KnowledgeListView: View {
             Spacer()
             
             Image(systemName: showFavoritesOnly ? "heart.slash" : "doc.text.magnifyingglass")
-                .font(.system(size: 60))
+                .font(.system(size: AppConstants.IconSize.emptyState))
                 .foregroundColor(.textPlaceholder)
             
             Text(showFavoritesOnly ? "还没有收藏的文章" : "没有找到相关文章")
@@ -193,7 +193,7 @@ struct CategoryChip: View {
     var body: some View {
         HStack(spacing: AppConstants.Spacing.xs) {
             Image(systemName: icon)
-                .font(.system(size: 12))
+                .font(.system(size: AppConstants.FontSize.caption))
             
             Text(title)
                 .font(.system(size: AppConstants.FontSize.caption, weight: .medium))
@@ -226,7 +226,7 @@ struct KnowledgeArticleCard: View {
             HStack(spacing: AppConstants.Spacing.md) {
                 // 图标
                 Image(systemName: article.iconName)
-                    .font(.system(size: 24))
+                    .font(.system(size: AppConstants.FontSize.title2))
                     .foregroundColor(article.category.color)
                     .frame(width: 44, height: 44)
                     .background(article.category.color.opacity(0.1))
@@ -248,7 +248,7 @@ struct KnowledgeArticleCard: View {
                     HStack(spacing: AppConstants.Spacing.xs) {
                         ForEach(article.tags.prefix(3), id: \.self) { tag in
                             Text(tag)
-                                .font(.system(size: 10))
+                                .font(.system(size: AppConstants.FontSize.tiny))
                                 .foregroundColor(article.category.color)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
@@ -268,7 +268,7 @@ struct KnowledgeArticleCard: View {
                     }
                 }) {
                     Image(systemName: isFavorite ? "heart.fill" : "heart")
-                        .font(.system(size: 20))
+                        .font(.system(size: AppConstants.FontSize.title3))
                         .foregroundColor(isFavorite ? .coralAccent : .textPlaceholder)
                         .scaleEffect(isFavorite ? 1.1 : 1.0)
                 }
@@ -278,7 +278,7 @@ struct KnowledgeArticleCard: View {
         }
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
     }
 }
 

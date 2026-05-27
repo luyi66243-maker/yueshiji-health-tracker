@@ -97,6 +97,7 @@ struct PeriodRecordView: View {
     private var recordTypeSelector: some View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.sm) {
             Text("选择操作")
+                .accessibilityAddTraits(.isHeader)
                 .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                 .foregroundColor(.textPrimary)
             
@@ -123,7 +124,8 @@ struct PeriodRecordView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .combine)
     }
     
     private func recordTypeButton(type: RecordType, title: String, icon: String, color: Color, disabled: Bool) -> some View {
@@ -148,10 +150,10 @@ struct PeriodRecordView: View {
                                 ? Color.lightGrayBackground
                                 : (recordType == type ? color.opacity(0.2) : Color.lightGrayBackground)
                         )
-                        .frame(width: 64, height: 64)
+                        .frame(width: AppConstants.IconSize.showcase, height: AppConstants.IconSize.showcase)
                     
                     Image(systemName: icon)
-                        .font(.system(size: 28))
+                        .font(.system(size: AppConstants.FontSize.title1))
                         .foregroundColor(disabled ? .textDisabled : (recordType == type ? color : .textSecondary))
                 }
                 
@@ -161,7 +163,7 @@ struct PeriodRecordView: View {
                 
                 if disabled {
                     Text(type == .start ? "已有进行中经期" : "无进行中经期")
-                        .font(.system(size: 10))
+                        .font(.system(size: AppConstants.FontSize.tiny))
                         .foregroundColor(.textPlaceholder)
                 }
             }
@@ -176,6 +178,8 @@ struct PeriodRecordView: View {
             )
         }
         .disabled(disabled)
+        .accessibilityLabel(Text(title))
+        .accessibilityHint(Text(disabled ? (type == .start ? "已有进行中经期，无法选择" : "无进行中经期，无法选择") : (type == .start ? "记录经期开始日期" : "记录经期结束日期")))
     }
     
     // MARK: - 日期选择
@@ -206,14 +210,14 @@ struct PeriodRecordView: View {
                             .padding(.horizontal, 8)
                             .padding(.vertical, 2)
                             .background(Color.primaryPink.opacity(0.1))
-                            .cornerRadius(10)
+                            .cornerRadius(AppConstants.CornerRadius.medium)
                     }
                     
                     Spacer()
                     
                     Image(systemName: showDatePicker ? "chevron.up" : "chevron.down")
                         .foregroundColor(.textSecondary)
-                        .font(.system(size: 14))
+                        .font(.system(size: AppConstants.FontSize.small))
                 }
                 .padding(AppConstants.Spacing.md)
                 .background(Color.lightGrayBackground)
@@ -235,7 +239,8 @@ struct PeriodRecordView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .contain)
     }
     
     /// 日期选择范围
@@ -274,6 +279,7 @@ struct PeriodRecordView: View {
                 .padding(AppConstants.Spacing.md)
                 .background(Color.periodRed.opacity(0.1))
                 .cornerRadius(AppConstants.CornerRadius.medium)
+                .accessibilityElement(children: .combine)
             } else {
                 // 显示预测信息
                 if let nextPeriod = viewModel.nextPeriodDate as Date?,
@@ -297,13 +303,15 @@ struct PeriodRecordView: View {
                     .padding(AppConstants.Spacing.md)
                     .background(Color.lavender.opacity(0.1))
                     .cornerRadius(AppConstants.CornerRadius.medium)
+                    .accessibilityElement(children: .combine)
                 }
             }
         }
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .contain)
     }
     
     // MARK: - 操作按钮
@@ -324,7 +332,7 @@ struct PeriodRecordView: View {
             .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
-            .frame(height: 50)
+            .frame(height: AppConstants.ButtonHeight.standard)
             .background(
                 LinearGradient(
                     colors: recordType == .start
@@ -338,6 +346,8 @@ struct PeriodRecordView: View {
         }
         .disabled(isSaved || (recordType == .start && hasOngoingPeriod) || (recordType == .end && !hasOngoingPeriod))
         .padding(.bottom, AppConstants.Spacing.md)
+        .accessibilityLabel(Text(isSaved ? "已记录" : (recordType == .start ? "记录经期开始" : "记录经期结束")))
+        .accessibilityHint(Text(isSaved ? "经期已记录成功" : "点击确认记录经期"))
     }
     
     /// 确认消息
@@ -367,7 +377,8 @@ struct PeriodRecordView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .contain)
     }
     
     private func flowLevelButton(flowLevel: CycleFlowLevel) -> some View {
@@ -384,10 +395,10 @@ struct PeriodRecordView: View {
                                 ? Color.periodRed.opacity(0.2)
                                 : Color.lightGrayBackground
                         )
-                        .frame(width: 64, height: 64)
+                        .frame(width: AppConstants.IconSize.showcase, height: AppConstants.IconSize.showcase)
                     
                     Image(systemName: flowLevel.icon)
-                        .font(.system(size: 24))
+                        .font(.system(size: AppConstants.FontSize.title2))
                         .foregroundColor(
                             selectedFlowLevel == flowLevel
                                 ? Color.periodRed
@@ -404,7 +415,7 @@ struct PeriodRecordView: View {
                     )
                 
                 Text(flowLevel.description)
-                    .font(.system(size: 10))
+                    .font(.system(size: AppConstants.FontSize.tiny))
                     .foregroundColor(
                         selectedFlowLevel == flowLevel
                             ? Color.periodRed
@@ -423,9 +434,10 @@ struct PeriodRecordView: View {
                     )
             )
         }
+        .accessibilityLabel(Text("经量\(flowLevel.rawValue)"))
+        .accessibilityHint(Text(flowLevel.description))
+        .accessibilityAddTraits(selectedFlowLevel == flowLevel ? .isSelected : [])
     }
-    
-    // MARK: - 方法
     
     /// 执行记录操作
     private func performRecord() {

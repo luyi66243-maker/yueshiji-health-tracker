@@ -55,12 +55,12 @@ struct FoodDetailView: View {
         VStack(spacing: AppConstants.Spacing.md) {
             // 使用 SF Symbol，避免 emoji 缺字形显示为问号
             Image(systemName: food.iconSymbolName)
-                .font(.system(size: 56))
+                .font(.system(size: AppConstants.FontSize.jumbo))
                 .foregroundColor(food.category.color)
                 .frame(width: 110, height: 110)
                 .background(food.category.color.opacity(0.12))
                 .clipShape(Circle())
-                .shadow(color: .black.opacity(0.1), radius: 10, x: 0, y: 4)
+                .shadow(AppConstants.Shadow.elevated)
             
             // 食物名称
             Text(food.name)
@@ -70,7 +70,7 @@ struct FoodDetailView: View {
             // 分类标签
             HStack(spacing: AppConstants.Spacing.xs) {
                 Image(systemName: food.category.iconName)
-                    .font(.system(size: 14))
+                    .font(.system(size: AppConstants.FontSize.small))
                 
                 Text(food.category.rawValue)
                     .font(.system(size: AppConstants.FontSize.body, weight: .medium))
@@ -97,7 +97,7 @@ struct FoodDetailView: View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
             HStack(spacing: AppConstants.Spacing.sm) {
                 Image(systemName: "calendar.circle.fill")
-                    .font(.system(size: 20))
+                    .font(.system(size: AppConstants.FontSize.title3))
                     .foregroundColor(.ovulationPurple)
                 
                 Text("适用周期阶段")
@@ -115,7 +115,7 @@ struct FoodDetailView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
     }
 }
 
@@ -130,7 +130,7 @@ struct InfoCard: View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.sm) {
             HStack(spacing: AppConstants.Spacing.sm) {
                 Image(systemName: icon)
-                    .font(.system(size: 20))
+                    .font(.system(size: AppConstants.FontSize.title3))
                     .foregroundColor(iconColor)
                 
                 Text(title)
@@ -141,13 +141,13 @@ struct InfoCard: View {
             Text(content)
                 .font(.system(size: AppConstants.FontSize.body))
                 .foregroundColor(.textSecondary)
-                .lineSpacing(6)
+                .lineSpacing(AppConstants.LineSpacing.relaxed)
         }
         .padding(AppConstants.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.card)
     }
 }
 
@@ -158,7 +158,7 @@ struct PhaseTag: View {
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: phaseIcon)
-                .font(.system(size: 12))
+                .font(.system(size: AppConstants.FontSize.caption))
             
             Text(phase)
                 .font(.system(size: AppConstants.FontSize.caption, weight: .medium))

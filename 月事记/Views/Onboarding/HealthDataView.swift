@@ -141,7 +141,7 @@ struct HealthDataView: View {
                     .tint(.primaryPink)
             }
             .padding()
-            .background(Color.white)
+            .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.medium)
             
             // 痛经开关
@@ -161,7 +161,7 @@ struct HealthDataView: View {
                     .tint(.primaryPink)
             }
             .padding()
-            .background(Color.white)
+            .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.medium)
         }
     }
@@ -193,7 +193,7 @@ struct HealthDataView: View {
                 )
             }
             .padding()
-            .background(Color.white)
+            .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.medium)
         }
     }
@@ -232,7 +232,7 @@ struct HealthDataView: View {
                 )
             }
             .padding()
-            .background(Color.white)
+            .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.medium)
         }
     }
@@ -271,7 +271,7 @@ struct HealthDataView: View {
                 )
             }
             .padding()
-            .background(Color.white)
+            .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.medium)
         }
     }

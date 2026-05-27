@@ -43,9 +43,9 @@ struct HealingRoomView: View {
     private var healingBackground: some View {
         LinearGradient(
             colors: [
-                Color(hex: "FFF5F5"),
-                Color(hex: "FFF0F5"),
-                Color(hex: "F8F0FF")
+                .creamBackground,
+                .lightPinkPurpleBg,
+                .lightPurpleBg
             ],
             startPoint: .top,
             endPoint: .bottom
@@ -67,7 +67,7 @@ struct HealingRoomView: View {
             
             VStack(spacing: AppConstants.Spacing.sm) {
                 Text("🌸")
-                    .font(.system(size: 36))
+                    .font(.system(size: AppConstants.IconSize.card))
                 
                 Text(HealingData.affirmations[currentAffirmationIndex])
                     .font(.system(size: AppConstants.FontSize.title3, weight: .medium))
@@ -101,7 +101,7 @@ struct HealingRoomView: View {
         VStack(spacing: AppConstants.Spacing.md) {
             HStack {
                 Image(systemName: "trophy.fill")
-                    .foregroundColor(Color(hex: "FFD700"))
+                    .foregroundColor(.goldAccent)
                 Text("本周成就")
                     .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                     .foregroundColor(.textPrimary)
@@ -146,7 +146,7 @@ struct HealingRoomView: View {
                 icon: "flame.fill",
                 title: "坚持打卡",
                 detail: "已使用月事记\(consecutiveDays)天",
-                color: Color(hex: "FF6B6B")
+                color: .coralAccent
             ))
         }
         
@@ -155,7 +155,7 @@ struct HealingRoomView: View {
             icon: "star.fill",
             title: "自我关爱",
             detail: "你愿意照顾自己",
-            color: Color(hex: "FFD700")
+            color: .goldAccent
         ))
         
         achievements.append(Achievement(
@@ -176,7 +176,7 @@ struct HealingRoomView: View {
                     .frame(width: 50, height: 50)
                 
                 Image(systemName: achievement.icon)
-                    .font(.system(size: 22))
+                    .font(.system(size: AppConstants.FontSize.title))
                     .foregroundColor(achievement.color)
             }
             
@@ -185,13 +185,13 @@ struct HealingRoomView: View {
                 .foregroundColor(.textPrimary)
             
             Text(achievement.detail)
-                .font(.system(size: 10))
+                .font(.system(size: AppConstants.FontSize.tiny))
                 .foregroundColor(.textSecondary)
                 .lineLimit(1)
         }
         .padding(AppConstants.Spacing.sm)
         .frame(maxWidth: .infinity)
-        .background(Color.white.opacity(0.5))
+        .background(Color.cardBackground.opacity(0.5))
         .cornerRadius(AppConstants.CornerRadius.medium)
     }
     
@@ -223,7 +223,7 @@ struct HealingRoomView: View {
         }) {
             HStack(spacing: AppConstants.Spacing.md) {
                 Text(conversation.emoji)
-                    .font(.system(size: 28))
+                    .font(.system(size: AppConstants.FontSize.title1))
                 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(conversation.title)
@@ -238,7 +238,7 @@ struct HealingRoomView: View {
                 Spacer()
                 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 14))
+                    .font(.system(size: AppConstants.FontSize.small))
                     .foregroundColor(.textPlaceholder)
             }
             .padding(AppConstants.Spacing.md)
@@ -259,7 +259,7 @@ struct HealingRoomView: View {
         VStack(spacing: AppConstants.Spacing.md) {
             HStack {
                 Image(systemName: "hands.clap.fill")
-                    .foregroundColor(Color(hex: "FFB74D"))
+                    .foregroundColor(.warmPink)
                 Text("夸夸墙")
                     .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                     .foregroundColor(.textPrimary)
@@ -273,7 +273,7 @@ struct HealingRoomView: View {
                 }) {
                     HStack(spacing: 4) {
                         Image(systemName: "arrow.clockwise")
-                            .font(.system(size: 12))
+                            .font(.system(size: AppConstants.FontSize.caption))
                         Text("换一批")
                             .font(.system(size: AppConstants.FontSize.caption))
                     }
@@ -373,7 +373,7 @@ struct ConversationView: View {
                     replyOptions
                 }
             }
-            .background(Color(hex: "FFF5F5"))
+            .background(Color.creamBackground)
             .navigationTitle(conversation.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -408,7 +408,7 @@ struct ConversationView: View {
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         ))
-                        : AnyView(Color.white)
+                        : AnyView(Color.cardBackground)
                     )
                     .cornerRadius(AppConstants.CornerRadius.large)
                     .cornerRadius(message.isFromUser ? AppConstants.CornerRadius.large : AppConstants.CornerRadius.large)
@@ -440,7 +440,7 @@ struct ConversationView: View {
             }
         }
         .padding(AppConstants.Spacing.md)
-        .background(Color.white)
+        .background(Color.cardBackground)
     }
     
     private func startConversation() {
@@ -607,14 +607,14 @@ struct HealingData {
     
     // 夸夸卡片渐变色
     static let praiseCardColors: [[Color]] = [
-        [Color(hex: "FFB5C5"), Color(hex: "FFC4D6")],
-        [Color(hex: "C4A7D7"), Color(hex: "D4B7E7")],
-        [Color(hex: "B5D4F1"), Color(hex: "C5E4FF")],
-        [Color(hex: "FFD4A3"), Color(hex: "FFE4B3")],
-        [Color(hex: "B5E6D8"), Color(hex: "C5F6E8")],
-        [Color(hex: "F0B5D4"), Color(hex: "FFC5E4")],
-        [Color(hex: "D4C4E6"), Color(hex: "E4D4F6")],
-        [Color(hex: "A7D7C5"), Color(hex: "B7E7D5")]
+        [.warmPink, .primaryPink.opacity(0.85)],
+        [.lavender, .accentPurple.opacity(0.9)],
+        [.healingBlue, .healingBlue.opacity(0.85)],
+        [.goldAccent, .warmPink.opacity(0.7)],
+        [.follicularGreen, .follicularGreen.opacity(0.85)],
+        [.coralAccent, .warmPink.opacity(0.9)],
+        [.lightPurpleBg, .lavender.opacity(0.8)],
+        [.primaryPink.opacity(0.6), .follicularGreen.opacity(0.7)]
     ]
     
     // 随机获取夸夸
@@ -629,7 +629,7 @@ struct HealingData {
             title: "工作压力大？来聊聊吧~",
             subtitle: "让我陪你倾诉",
             emoji: "💼",
-            color: Color(hex: "5F9EA0"),
+            color: .healingBlue,
             steps: [
                 ConversationStep(
                     systemMessage: "嗨~看起来你今天有点累呢，工作上遇到什么事了吗？",
@@ -654,7 +654,7 @@ struct HealingData {
             title: "心情不好？让我陪陪你~",
             subtitle: "倾听你的心声",
             emoji: "🌧️",
-            color: Color(hex: "6C5CE7"),
+            color: .accentPurple,
             steps: [
                 ConversationStep(
                     systemMessage: "亲爱的，我感觉到你今天心情不太好，愿意告诉我是怎么了吗？",
@@ -679,7 +679,7 @@ struct HealingData {
             title: "今天想被夸夸吗？",
             subtitle: "来获取你的专属夸夸",
             emoji: "✨",
-            color: Color(hex: "FFB74D"),
+            color: .warmPink,
             steps: [
                 ConversationStep(
                     systemMessage: "嘿嘿，今天想被夸夸呀~那首先告诉我，你今天做了什么呢？",

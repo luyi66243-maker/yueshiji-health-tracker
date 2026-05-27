@@ -36,17 +36,17 @@ enum TCMPhase: String, CaseIterable {
     
     var color: Color {
         switch self {
-        case .luteal: return Color(hex: "A0826D")  // 古风棕色
-        case .menstrual: return Color(hex: "C75C5C")  // 暖红色
-        case .postMenstrual: return Color(hex: "7B8B6F")  // 草绿色
+        case .luteal: return .tcmBrown  // 古风棕色
+        case .menstrual: return .tcmDeepRed  // 暖红色
+        case .postMenstrual: return .tcmOlive  // 草绿色
         }
     }
     
     var backgroundColor: Color {
         switch self {
-        case .luteal: return Color(hex: "F5EBE0")
-        case .menstrual: return Color(hex: "F8E8E8")
-        case .postMenstrual: return Color(hex: "EBF0E8")
+        case .luteal: return .sandBackground
+        case .menstrual: return .tcmLightRedBg
+        case .postMenstrual: return .tcmLightGreenBg
         }
     }
 }
@@ -113,12 +113,12 @@ struct TCMAdviceView: View {
         VStack(spacing: AppConstants.Spacing.sm) {
             ZStack {
                 Circle()
-                    .fill(Color(hex: "F5EBE0"))
+                    .fill(.sandBackground)
                     .frame(width: 80, height: 80)
                 
                 Image(systemName: "leaf.circle.fill")
-                    .font(.system(size: 40))
-                    .foregroundColor(Color(hex: "A0826D"))
+                    .font(.system(size: AppConstants.FontSize.jumbo))
+                    .foregroundColor(.tcmBrown)
             }
             
             Text("传统智慧，温柔调理")
@@ -144,9 +144,9 @@ struct TCMAdviceView: View {
                 }) {
                     VStack(spacing: AppConstants.Spacing.xs) {
                         Image(systemName: phase.icon)
-                            .font(.system(size: 20))
+                            .font(.system(size: AppConstants.FontSize.title3))
                         Text(phase.rawValue)
-                            .font(.system(size: 11))
+                            .font(.system(size: AppConstants.FontSize.micro))
                     }
                     .foregroundColor(selectedPhase == phase ? .white : phase.color)
                     .frame(maxWidth: .infinity)
@@ -183,7 +183,7 @@ struct TCMAdviceView: View {
             // 标题行
             HStack(spacing: AppConstants.Spacing.sm) {
                 Image(systemName: advice.icon)
-                    .font(.system(size: 20))
+                    .font(.system(size: AppConstants.FontSize.title3))
                     .foregroundColor(selectedPhase.color)
                 
                 Text(advice.title)
@@ -192,7 +192,7 @@ struct TCMAdviceView: View {
                 
                 if advice.isPrescription {
                     Text("遵医嘱")
-                        .font(.system(size: 10))
+                        .font(.system(size: AppConstants.FontSize.tiny))
                         .foregroundColor(.white)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
@@ -230,7 +230,7 @@ struct TCMAdviceView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
-        .shadow(color: Color.black.opacity(0.03), radius: 4, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.light)
     }
     
     // MARK: - 免责声明

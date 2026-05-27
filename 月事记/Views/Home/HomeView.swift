@@ -245,18 +245,19 @@ struct HomeView: View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
                 Text("\(greetingText)，\(nickname)")
-                    .font(.system(size: 26, weight: .bold))
+                    .font(.system(size: AppConstants.FontSize.title1, weight: .bold))
                     .foregroundColor(.textPrimary)
-                
+
                 Text(Date().fullDateString + " " + Date().weekdayString)
-                    .font(.system(size: 14))
+                    .font(.system(size: AppConstants.FontSize.small))
                     .foregroundColor(.textSecondary)
             }
             Spacer()
             
             // 可爱的装饰图标
             Image(systemName: "sparkles")
-                .font(.system(size: 28))
+                .font(.system(size: AppConstants.IconSize.xxl))
+                .accessibilityHidden(true)
                 .foregroundStyle(
                     LinearGradient(
                         colors: [.primaryPink, .lavender],
@@ -293,11 +294,11 @@ struct HomeView: View {
                 // 中心内容
                 VStack(spacing: 6) {
                     Image(systemName: currentPhase.icon)
-                        .font(.system(size: 32))
+                        .font(.system(size: AppConstants.IconSize.hero))
                         .foregroundColor(currentPhase.color)
                     
                     Text(currentPhase.rawValue)
-                        .font(.system(size: 18, weight: .bold))
+                        .font(.system(size: AppConstants.FontSize.headline, weight: .bold))
                         .foregroundColor(.textPrimary)
                 }
             }
@@ -305,25 +306,25 @@ struct HomeView: View {
             // 周期信息
             VStack(spacing: 8) {
                 Text("周期第 \(currentDayInCycle) 天")
-                    .font(.system(size: 16, weight: .medium))
+                    .font(.system(size: AppConstants.FontSize.body, weight: .medium))
                     .foregroundColor(.textPrimary)
                 
                 if let periodDay = currentPeriodDay {
                     HStack(spacing: 4) {
                         Image(systemName: "drop.fill")
-                            .font(.system(size: 12))
+                            .font(.system(size: AppConstants.FontSize.caption))
                             .foregroundColor(.periodRed)
                         Text("经期第 \(periodDay) 天")
-                            .font(.system(size: 14))
+                            .font(.system(size: AppConstants.FontSize.small))
                             .foregroundColor(.periodRed)
                     }
                 } else {
                     HStack(spacing: 4) {
                         Image(systemName: "calendar")
-                            .font(.system(size: 12))
+                            .font(.system(size: AppConstants.FontSize.caption))
                             .foregroundColor(.textSecondary)
                         Text("距下次经期还有 \(daysUntilNextPeriod) 天")
-                            .font(.system(size: 14))
+                            .font(.system(size: AppConstants.FontSize.small))
                             .foregroundColor(.textSecondary)
                     }
                 }
@@ -332,9 +333,12 @@ struct HomeView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, AppConstants.Spacing.lg)
         .padding(.horizontal, AppConstants.Spacing.md)
-        .background(Color.white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.extraLarge)
-        .shadow(color: Color.black.opacity(0.06), radius: 12, x: 0, y: 4)
+        .shadow(AppConstants.Shadow.card)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("周期状态：\(currentPhase.rawValue)，周期第\(currentDayInCycle)天")
+        .accessibilityHint("显示当前月经周期阶段和进度")
     }
     
     // MARK: - 今日打卡卡片
@@ -360,7 +364,7 @@ struct HomeView: View {
                         .frame(width: 48, height: 48)
                     
                     Image(systemName: hasCheckedIn ? "checkmark.circle.fill" : "pencil.and.list.clipboard")
-                        .font(.system(size: 22))
+                        .font(.system(size: AppConstants.FontSize.title))
                         .foregroundStyle(
                             LinearGradient(
                                 colors: [.primaryPink, .lavender],
@@ -374,12 +378,12 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Text("今日打卡")
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                             .foregroundColor(.textPrimary)
                         
                         if hasCheckedIn {
                             Text("已完成 ✓")
-                                .font(.system(size: 12, weight: .medium))
+                                .font(.system(size: AppConstants.FontSize.caption, weight: .medium))
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 2)
@@ -391,12 +395,12 @@ struct HomeView: View {
                     if hasCheckedIn, let activity = todayActivity {
                         // 显示已打卡的活动标签
                         Text(activity.activities.prefix(3).joined(separator: " · "))
-                            .font(.system(size: 12))
+                            .font(.system(size: AppConstants.FontSize.caption))
                             .foregroundColor(.textSecondary)
                             .lineLimit(1)
                     } else {
                         Text("还没打卡哦~ 点击记录今天的生活")
-                            .font(.system(size: 12))
+                            .font(.system(size: AppConstants.FontSize.caption))
                             .foregroundColor(.textSecondary)
                     }
                 }
@@ -405,15 +409,17 @@ struct HomeView: View {
                 
                 // 右侧箭头
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(size: AppConstants.FontSize.small, weight: .medium))
                     .foregroundColor(.textPlaceholder)
             }
             .padding(AppConstants.Spacing.md)
-            .background(Color.white)
+            .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.large)
-            .shadow(color: Color.black.opacity(0.04), radius: 8, x: 0, y: 2)
+            .shadow(AppConstants.Shadow.light)
         }
         .buttonStyle(PlainButtonStyle())
+        .accessibilityLabel(hasCheckedIn ? "今日打卡，已完成" : "今日打卡，未完成")
+        .accessibilityHint("点击打开每日打卡页面")
     }
     
     // MARK: - 今日生活建议卡片
@@ -429,7 +435,7 @@ struct HomeView: View {
                     .frame(width: 48, height: 48)
                 
                 Image(systemName: advice.icon)
-                    .font(.system(size: 20))
+                    .font(.system(size: AppConstants.FontSize.title3))
                     .foregroundColor(advice.category.color)
             }
             
@@ -437,11 +443,11 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(advice.title)
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                         .foregroundColor(.textPrimary)
                     
                     Text(advice.category.rawValue)
-                        .font(.system(size: 10, weight: .medium))
+                        .font(.system(size: AppConstants.FontSize.tiny, weight: .medium))
                         .foregroundColor(advice.category.color)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
@@ -450,7 +456,7 @@ struct HomeView: View {
                 }
                 
                 Text(advice.advice)
-                    .font(.system(size: 13))
+                    .font(.system(size: AppConstants.FontSize.footnote))
                     .foregroundColor(.textSecondary)
                     .lineLimit(2)
                     .lineSpacing(2)
@@ -459,9 +465,11 @@ struct HomeView: View {
             Spacer()
         }
         .padding(AppConstants.Spacing.md)
-        .background(Color.white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.04), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.light)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("生活建议：\(advice.title)，\(advice.advice)")
     }
     
     // MARK: - 周报入口卡片
@@ -484,7 +492,7 @@ struct HomeView: View {
                         .frame(width: 48, height: 48)
                     
                     Image(systemName: "doc.text.fill")
-                        .font(.system(size: 20))
+                        .font(.system(size: AppConstants.FontSize.title3))
                         .foregroundStyle(
                             LinearGradient(
                                 colors: [.primaryPink, .lavender],
@@ -498,11 +506,11 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Text("本周小结")
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                             .foregroundColor(.textPrimary)
                         
                         Text("已生成 ✨")
-                            .font(.system(size: 11, weight: .medium))
+                            .font(.system(size: AppConstants.FontSize.micro, weight: .medium))
                             .foregroundColor(.white)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 2)
@@ -517,7 +525,7 @@ struct HomeView: View {
                     }
                     
                     Text("休息日到啦~ 来看看这周的你做了什么吧")
-                        .font(.system(size: 12))
+                        .font(.system(size: AppConstants.FontSize.caption))
                         .foregroundColor(.textSecondary)
                 }
                 
@@ -525,21 +533,23 @@ struct HomeView: View {
                 
                 // 右侧箭头
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(size: AppConstants.FontSize.small, weight: .medium))
                     .foregroundColor(.textPlaceholder)
             }
             .padding(AppConstants.Spacing.md)
             .background(
                 LinearGradient(
-                    colors: [Color.white, Color.primaryPink.opacity(0.05)],
+                    colors: [Color.cardBackground, Color.primaryPink.opacity(0.05)],
                     startPoint: .leading,
                     endPoint: .trailing
                 )
             )
             .cornerRadius(AppConstants.CornerRadius.large)
-            .shadow(color: Color.primaryPink.opacity(0.1), radius: 8, x: 0, y: 2)
-        }
-        .buttonStyle(PlainButtonStyle())
+           .shadow(AppConstants.Shadow.light)
+       }
+       .buttonStyle(PlainButtonStyle())
+        .accessibilityLabel("本周小结")
+        .accessibilityHint("点击查看本周健康报告")
     }
     
     // MARK: - 今日提示卡片
@@ -556,12 +566,12 @@ struct HomeView: View {
             // 提示内容
             HStack(spacing: AppConstants.Spacing.sm) {
                 Text(tip.icon)
-                    .font(.system(size: 28))
+                    .font(.system(size: AppConstants.IconSize.xxl))
                 
                 Text(tip.message)
-                    .font(.system(size: 14))
+                    .font(.system(size: AppConstants.FontSize.small))
                     .foregroundColor(.textPrimary)
-                    .lineSpacing(4)
+                    .lineSpacing(AppConstants.LineSpacing.normal)
                     .fixedSize(horizontal: false, vertical: true)
             }
             
@@ -570,6 +580,8 @@ struct HomeView: View {
         .padding(AppConstants.Spacing.md)
         .background(currentPhase.color.opacity(0.1))
         .cornerRadius(AppConstants.CornerRadius.large)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("今日提示：\(tip.message)")
     }
     
     // MARK: - 今日饮食推荐
@@ -579,8 +591,9 @@ struct HomeView: View {
             HStack {
                 Image(systemName: "leaf.fill")
                     .foregroundColor(.follicularGreen)
+                    .accessibilityHidden(true)
                 Text("今日饮食推荐")
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                     .foregroundColor(.textPrimary)
                 
                 Spacer()
@@ -590,12 +603,13 @@ struct HomeView: View {
                 } label: {
                     HStack(spacing: 2) {
                         Text("查看更多")
-                            .font(.system(size: 12))
+                            .font(.system(size: AppConstants.FontSize.caption))
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 10))
+                            .font(.system(size: AppConstants.FontSize.tiny))
                     }
-                    .foregroundColor(.primaryPink)
-                }
+                   .foregroundColor(.primaryPink)
+               }
+                .accessibilityLabel("查看更多饮食推荐")
             }
             
             HStack(spacing: AppConstants.Spacing.sm) {
@@ -605,9 +619,9 @@ struct HomeView: View {
             }
         }
         .padding(AppConstants.Spacing.md)
-        .background(Color.white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
-        .shadow(color: Color.black.opacity(0.04), radius: 8, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.light)
     }
     
     // MARK: - 快捷操作区域
@@ -624,13 +638,13 @@ struct HomeView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: isInPeriod ? "checkmark.circle.fill" : "drop.fill")
-                        .font(.system(size: 20))
+                        .font(.system(size: AppConstants.FontSize.title3))
                     Text(isInPeriod ? "经期结束" : "经期来了")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                 }
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
-                .frame(height: 54)
+                .frame(height: AppConstants.ButtonHeight.large)
                 .background(
                     LinearGradient(
                         colors: [.primaryPink, .lavender],
@@ -638,8 +652,10 @@ struct HomeView: View {
                         endPoint: .trailing
                     )
                 )
-                .cornerRadius(AppConstants.CornerRadius.large)
-            }
+               .cornerRadius(AppConstants.CornerRadius.large)
+           }
+            .accessibilityLabel(isInPeriod ? "经期结束" : "经期来了")
+            .accessibilityHint(isInPeriod ? "点击标记经期结束" : "点击标记经期开始")
             
             // 记录心情按钮
             Button {
@@ -647,13 +663,13 @@ struct HomeView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "face.smiling.fill")
-                        .font(.system(size: 20))
+                        .font(.system(size: AppConstants.FontSize.title3))
                     Text("记录心情")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(size: AppConstants.FontSize.body, weight: .semibold))
                 }
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
-                .frame(height: 54)
+                .frame(height: AppConstants.ButtonHeight.large)
                 .background(
                     LinearGradient(
                         colors: [.lavender, .ovulationPurple],
@@ -661,8 +677,10 @@ struct HomeView: View {
                         endPoint: .trailing
                     )
                 )
-                .cornerRadius(AppConstants.CornerRadius.large)
-            }
+               .cornerRadius(AppConstants.CornerRadius.large)
+           }
+            .accessibilityLabel("记录心情")
+            .accessibilityHint("点击打开心情选择页面")
         }
     }
     
@@ -685,28 +703,28 @@ struct HomeView: View {
                     .frame(width: 40, height: 40)
                 
                 Image(systemName: "heart.fill")
-                    .font(.system(size: 18))
+                    .font(.system(size: AppConstants.FontSize.headline))
                     .foregroundColor(.white)
             }
             
             // 对话气泡
             VStack(alignment: .leading, spacing: 4) {
                 Text("每日小贴士")
-                    .font(.system(size: 12, weight: .medium))
+                    .font(.system(size: AppConstants.FontSize.caption, weight: .medium))
                     .foregroundColor(.primaryPink)
                 
                 Text(tip)
-                    .font(.system(size: 14))
+                    .font(.system(size: AppConstants.FontSize.small))
                     .foregroundColor(.textPrimary)
-                    .lineSpacing(3)
+                    .lineSpacing(AppConstants.LineSpacing.tight)
             }
             .padding(AppConstants.Spacing.md)
-            .background(Color.white)
+            .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.large)
             .overlay(
                 // 小三角装饰
                 Triangle()
-                    .fill(Color.white)
+                    .fill(Color.cardBackground)
                     .frame(width: 12, height: 10)
                     .rotationEffect(.degrees(-90))
                     .offset(x: -6, y: 0),
@@ -716,6 +734,8 @@ struct HomeView: View {
             Spacer()
         }
         .padding(.horizontal, AppConstants.Spacing.xs)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("每日小贴士：\(tip)")
     }
     
     // MARK: - 辅助方法
@@ -876,16 +896,19 @@ struct FoodItemView: View {
                     .fill(Color.follicularGreen.opacity(0.15))
                     .frame(width: 50, height: 50)
                 
-                Image(systemName: food.icon)
-                    .font(.system(size: 22))
-                    .foregroundColor(.follicularGreen)
+               Image(systemName: food.icon)
+                   .font(.system(size: AppConstants.FontSize.title))
+                   .foregroundColor(.follicularGreen)
+                    .accessibilityHidden(true)
             }
             
             Text(food.name)
-                .font(.system(size: 12))
+                .font(.system(size: AppConstants.FontSize.caption))
                 .foregroundColor(.textPrimary)
         }
         .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("推荐食物：\(food.name)")
     }
 }
 
@@ -908,7 +931,7 @@ struct MoodSelectionSheet: View {
         VStack(spacing: AppConstants.Spacing.lg) {
             // 标题
             Text("今天心情怎么样？")
-                .font(.system(size: 18, weight: .semibold))
+                .font(.system(size: AppConstants.FontSize.headline, weight: .semibold))
                 .foregroundColor(.textPrimary)
                 .padding(.top, AppConstants.Spacing.md)
             
@@ -917,12 +940,13 @@ struct MoodSelectionSheet: View {
                 ForEach(1...5, id: \.self) { index in
                     VStack(spacing: 6) {
                         Text(moods[index - 1].emoji)
-                            .font(.system(size: 40))
+                            .font(.system(size: AppConstants.FontSize.jumbo))
                             .scaleEffect(selectedMood == index ? 1.2 : 1.0)
                             .animation(.spring(response: 0.3), value: selectedMood)
+                            .accessibilityHidden(true)
                         
                         Text(moods[index - 1].text)
-                            .font(.system(size: 11))
+                            .font(.system(size: AppConstants.FontSize.micro))
                             .foregroundColor(selectedMood == index ? .primaryPink : .textSecondary)
                     }
                     .frame(maxWidth: .infinity)
@@ -934,6 +958,10 @@ struct MoodSelectionSheet: View {
                     .onTapGesture {
                         selectedMood = index
                     }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("心情：\(moods[index - 1].text)")
+                    .accessibilityAddTraits(selectedMood == index ? .isSelected : [])
+                    .accessibilityAddTraits(.isButton)
                 }
             }
             .padding(.horizontal, AppConstants.Spacing.sm)
@@ -946,6 +974,8 @@ struct MoodSelectionSheet: View {
                 Text("记录心情")
                     .primaryButtonStyle()
             }
+            .accessibilityLabel("确认记录心情")
+            .accessibilityHint("保存当前选择的心情")
             .padding(.horizontal, AppConstants.Spacing.md)
             
             Spacer()

@@ -19,18 +19,18 @@ struct SplashScreenView: View {
     
     // MARK: - 配色
     private let gradientColors: [Color] = [
-        Color(hex: "FFB5C5"),
-        Color(hex: "E8A4C9"),
-        Color(hex: "C4A7D7")
+        .primaryPink,
+        .warmPink,
+        .lavender
     ]
     
     private let petalColors: [Color] = [
-        Color(hex: "FFB5C5"),
-        Color(hex: "FFC4D1"),
-        Color(hex: "FFD4E0"),
-        Color(hex: "E8C4D7"),
-        Color(hex: "D4B8CF"),
-        Color(hex: "F5C6D6")
+        .primaryPink,
+        .primaryPink.opacity(0.85),
+        .primaryPink.opacity(0.7),
+        .lavender.opacity(0.8),
+        .lavender.opacity(0.65),
+        .primaryPink.opacity(0.9)
     ]
     
     var body: some View {
@@ -95,7 +95,7 @@ struct SplashScreenView: View {
                         )
                     )
                     .frame(width: 55, height: 85)
-                    .shadow(color: Color.white.opacity(0.3), radius: 2, x: 0, y: 1)
+                    .shadow(color: Color.cardBackground.opacity(0.3), radius: 2, x: 0, y: 1)
                     .rotationEffect(.degrees(Double(index) * 60 + petalRotations[index]))
                     .offset(y: -30)
                     .rotationEffect(.degrees(Double(index) * 60))
@@ -109,9 +109,9 @@ struct SplashScreenView: View {
                     .fill(
                         RadialGradient(
                             colors: [
-                                Color(hex: "FFE4B5"),
-                                Color(hex: "FFD4A8"),
-                                Color(hex: "FFC4A0")
+                                .goldAccent.opacity(0.9),
+                                .goldAccent.opacity(0.8),
+                                .coralAccent.opacity(0.6)
                             ],
                             center: .center,
                             startRadius: 0,
@@ -123,7 +123,7 @@ struct SplashScreenView: View {
                 // 花蕊细节点
                 ForEach(0..<8, id: \.self) { index in
                     Circle()
-                        .fill(Color(hex: "FFB090").opacity(0.6))
+                        .fill(Color.coralAccent.opacity(0.6))
                         .frame(width: 4, height: 4)
                         .offset(y: -12)
                         .rotationEffect(.degrees(Double(index) * 45))
@@ -138,14 +138,14 @@ struct SplashScreenView: View {
     private var titleView: some View {
         VStack(spacing: 12) {
             Text("月事记")
-                .font(.system(size: 38, weight: .bold, design: .rounded))
-                .foregroundStyle(Color.white)
-                .shadow(color: Color.black.opacity(0.15), radius: 4, x: 0, y: 2)
+                .font(.system(size: AppConstants.FontSize.jumbo, weight: .bold, design: .rounded))
+                .foregroundStyle(Color.cardBackground)
+                .shadow(AppConstants.Shadow.elevated)
                 .opacity(titleOpacity)
                 .scaleEffect(titleScale)
             
             Text("你的贴心健康伙伴")
-                .font(.system(size: 16, weight: .medium, design: .rounded))
+                .font(.system(size: AppConstants.FontSize.body, weight: .medium, design: .rounded))
                 .foregroundStyle(Color.white.opacity(0.85))
                 .opacity(subtitleOpacity)
         }
@@ -278,8 +278,8 @@ struct FallingPetalView: View {
             .fill(
                 LinearGradient(
                     colors: [
-                        Color(hex: "FFD4E0").opacity(0.8),
-                        Color(hex: "FFC4D1").opacity(0.6)
+                        Color.primaryPink.opacity(0.8),
+                        Color.primaryPink.opacity(0.6)
                     ],
                     startPoint: .top,
                     endPoint: .bottom

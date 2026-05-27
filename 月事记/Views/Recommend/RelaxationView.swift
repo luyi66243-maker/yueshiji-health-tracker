@@ -263,7 +263,7 @@ struct BreathingExerciseView: View {
                 .frame(width: 24, height: 24)
                 .overlay(
                     Text("\(number)")
-                        .font(.system(size: 12, weight: .bold))
+                        .font(.system(size: AppConstants.FontSize.caption, weight: .bold))
                         .foregroundColor(.white)
                 )
             
@@ -430,7 +430,7 @@ struct YogaPosesView: View {
             // 标题行
             HStack {
                 Image(systemName: pose.icon)
-                    .font(.system(size: 24))
+                    .font(.system(size: AppConstants.FontSize.title2))
                     .foregroundColor(.lavender)
                 
                 Text(pose.name)
@@ -467,7 +467,7 @@ struct YogaPosesView: View {
             // 注意事项
             HStack(spacing: AppConstants.Spacing.xs) {
                 Image(systemName: "exclamationmark.circle")
-                    .font(.system(size: 12))
+                    .font(.system(size: AppConstants.FontSize.caption))
                     .foregroundColor(.warning)
                 
                 Text(pose.cautions)
@@ -534,7 +534,7 @@ struct MeditationGuideView: View {
                     .frame(width: 200, height: 200)
                 
                 Image(systemName: "brain.head.profile")
-                    .font(.system(size: 60))
+                    .font(.system(size: AppConstants.IconSize.emptyState))
                     .foregroundColor(.lavender)
             }
             
@@ -615,7 +615,7 @@ struct MeditationGuideView: View {
                     .frame(width: 120, height: 120)
                 
                 Image(systemName: "sparkles")
-                    .font(.system(size: 40))
+                    .font(.system(size: AppConstants.IconSize.feature))
                     .foregroundColor(.lavender)
             }
             
@@ -624,7 +624,7 @@ struct MeditationGuideView: View {
                 .font(.system(size: AppConstants.FontSize.title3))
                 .foregroundColor(.textPrimary)
                 .multilineTextAlignment(.center)
-                .lineSpacing(8)
+                .lineSpacing(AppConstants.LineSpacing.paragraph)
                 .padding(.horizontal, AppConstants.Spacing.md)
                 .frame(minHeight: 150)
         }

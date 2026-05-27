@@ -3,8 +3,6 @@ import SwiftUI
 /// 关于页面
 struct AboutView: View {
     
-    @Environment(\.colorScheme) private var colorScheme
-    
     var body: some View {
         ScrollView {
             VStack(spacing: AppConstants.Spacing.xl) {
@@ -28,7 +26,7 @@ struct AboutView: View {
             }
             .padding(AppConstants.Spacing.md)
         }
-        .background(colorScheme == .dark ? Color(.systemBackground) : Color.creamBackground)
+        .background(Color.creamBackground)
         .navigationTitle("关于月事记")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -41,15 +39,15 @@ struct AboutView: View {
                 RoundedRectangle(cornerRadius: 24)
                     .fill(Color.primaryGradient)
                     .frame(width: 100, height: 100)
-                    .shadow(color: Color.primaryPink.opacity(0.3), radius: 10, x: 0, y: 5)
+                    .shadow(AppConstants.Shadow.elevated)
                 
                 VStack(spacing: 4) {
                     Image(systemName: "drop.fill")
-                        .font(.system(size: 36))
+                        .font(.system(size: AppConstants.IconSize.card))
                         .foregroundColor(.white)
                     
                     Image(systemName: "calendar")
-                        .font(.system(size: 18))
+                        .font(.system(size: AppConstants.IconSize.lg))
                         .foregroundColor(.white.opacity(0.8))
                 }
             }
@@ -94,10 +92,10 @@ struct AboutView: View {
             """)
             .font(.system(size: AppConstants.FontSize.body))
             .foregroundColor(.textPrimary)
-            .lineSpacing(6)
+            .lineSpacing(AppConstants.LineSpacing.relaxed)
         }
         .padding(AppConstants.Spacing.md)
-        .background(colorScheme == .dark ? Color(.secondarySystemBackground) : .white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
     }
     
@@ -124,7 +122,7 @@ struct AboutView: View {
                 .padding(.top, AppConstants.Spacing.xs)
         }
         .padding(AppConstants.Spacing.md)
-        .background(colorScheme == .dark ? Color(.secondarySystemBackground) : .white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
     }
     
@@ -148,10 +146,10 @@ struct AboutView: View {
             """)
             .font(.system(size: AppConstants.FontSize.body))
             .foregroundColor(.textPrimary)
-            .lineSpacing(4)
+            .lineSpacing(AppConstants.LineSpacing.normal)
         }
         .padding(AppConstants.Spacing.md)
-        .background(Color.warning.opacity(colorScheme == .dark ? 0.15 : 0.1))
+        .background(Color.warning.opacity(0.1))
         .cornerRadius(AppConstants.CornerRadius.large)
     }
     
@@ -173,7 +171,7 @@ struct AboutView: View {
             }
         }
         .padding(AppConstants.Spacing.md)
-        .background(colorScheme == .dark ? Color(.secondarySystemBackground) : .white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
     }
     
@@ -182,7 +180,7 @@ struct AboutView: View {
         VStack(spacing: AppConstants.Spacing.sm) {
             Image(systemName: "heart.fill")
                 .foregroundColor(.primaryPink)
-                .font(.system(size: 16))
+                .font(.system(size: AppConstants.IconSize.md))
             
             Text("用心守护你的每一天")
                 .font(.system(size: AppConstants.FontSize.caption))

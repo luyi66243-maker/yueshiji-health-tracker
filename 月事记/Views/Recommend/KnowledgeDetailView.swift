@@ -69,7 +69,7 @@ struct KnowledgeDetailView: View {
             // 分类标签
             HStack(spacing: AppConstants.Spacing.xs) {
                 Image(systemName: article.category.iconName)
-                    .font(.system(size: 12))
+                    .font(.system(size: AppConstants.FontSize.caption))
                 
                 Text(article.category.rawValue)
                     .font(.system(size: AppConstants.FontSize.caption, weight: .medium))
@@ -118,7 +118,7 @@ struct KnowledgeDetailView: View {
             .padding(AppConstants.Spacing.lg)
             .background(Color.cardBackground)
             .cornerRadius(AppConstants.CornerRadius.large)
-            .shadow(color: Color.black.opacity(0.03), radius: 10, x: 0, y: 2)
+            .shadow(AppConstants.Shadow.card)
         }
         .padding(.horizontal, AppConstants.Spacing.md)
         .padding(.top, AppConstants.Spacing.md)
@@ -161,7 +161,7 @@ struct KnowledgeDetailView: View {
             }
         }) {
             Image(systemName: isFavorite ? "heart.fill" : "heart")
-                .font(.system(size: 20))
+                .font(.system(size: AppConstants.FontSize.title3))
                 .foregroundColor(isFavorite ? .coralAccent : .textSecondary)
                 .scaleEffect(isFavorite ? 1.15 : 1.0)
         }
@@ -219,7 +219,7 @@ struct SafeContentView: View {
                 Text(cleanMarkdownText(String(trimmed.dropFirst(2))))
                     .font(.system(size: AppConstants.FontSize.body))
                     .foregroundColor(.textSecondary)
-                    .lineSpacing(4)
+                    .lineSpacing(AppConstants.LineSpacing.normal)
             }
         } else if let firstChar = trimmed.first, firstChar.isNumber, trimmed.contains(". ") {
             // 有序列表
@@ -235,7 +235,7 @@ struct SafeContentView: View {
                     Text(cleanMarkdownText(text))
                         .font(.system(size: AppConstants.FontSize.body))
                         .foregroundColor(.textSecondary)
-                        .lineSpacing(4)
+                        .lineSpacing(AppConstants.LineSpacing.normal)
                 }
             }
         } else if trimmed.hasPrefix("**") && trimmed.hasSuffix("**") && trimmed.count > 4 {
@@ -261,13 +261,13 @@ struct SafeContentView: View {
             Text(trimmed)
                 .font(.system(size: AppConstants.FontSize.body))
                 .foregroundColor(.textSecondary)
-                .lineSpacing(4)
+                .lineSpacing(AppConstants.LineSpacing.normal)
         } else {
             // 普通段落
             Text(cleanMarkdownText(trimmed))
                 .font(.system(size: AppConstants.FontSize.body))
                 .foregroundColor(.textSecondary)
-                .lineSpacing(6)
+                .lineSpacing(AppConstants.LineSpacing.relaxed)
         }
     }
     
@@ -276,7 +276,7 @@ struct SafeContentView: View {
         var result = text
         // 移除加粗标记
         while let range = result.range(of: "**") {
-            if let endRange = result[range.upperBound...].range(of: "**") {
+            if result[range.upperBound...].range(of: "**") != nil {
                 result = result.replacingCharacters(in: range, with: "")
                 if let newEndRange = result.range(of: "**") {
                     result = result.replacingCharacters(in: newEndRange, with: "")
@@ -299,7 +299,7 @@ struct RelatedArticleCard: View {
         HStack(spacing: AppConstants.Spacing.md) {
             // 图标
             Image(systemName: article.iconName)
-                .font(.system(size: 18))
+                .font(.system(size: AppConstants.FontSize.headline))
                 .foregroundColor(article.category.color)
                 .frame(width: 36, height: 36)
                 .background(article.category.color.opacity(0.1))
@@ -322,13 +322,13 @@ struct RelatedArticleCard: View {
             
             // 箭头
             Image(systemName: "chevron.right")
-                .font(.system(size: 14))
+                .font(.system(size: AppConstants.FontSize.small))
                 .foregroundColor(.textPlaceholder)
         }
         .padding(AppConstants.Spacing.md)
         .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.medium)
-        .shadow(color: Color.black.opacity(0.03), radius: 6, x: 0, y: 2)
+        .shadow(AppConstants.Shadow.light)
     }
 }
 

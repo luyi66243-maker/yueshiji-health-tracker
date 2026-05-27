@@ -4,8 +4,6 @@ import SwiftData
 /// 周期数据统计页面
 struct CycleHistoryView: View {
     
-    @Environment(\.colorScheme) private var colorScheme
-    
     @Query(sort: \CycleRecord.startDate, order: .reverse)
     private var cycleRecords: [CycleRecord]
     
@@ -52,7 +50,7 @@ struct CycleHistoryView: View {
             }
             .padding(AppConstants.Spacing.md)
         }
-        .background(colorScheme == .dark ? Color(.systemBackground) : Color.creamBackground)
+        .background(Color.creamBackground)
         .navigationTitle("周期统计")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -137,7 +135,7 @@ struct CycleHistoryView: View {
                         }
                     }
                 }
-                .background(colorScheme == .dark ? Color(.secondarySystemBackground) : .white)
+                .background(Color.cardBackground)
                 .cornerRadius(AppConstants.CornerRadius.large)
             }
         }
@@ -147,7 +145,7 @@ struct CycleHistoryView: View {
     private var emptyStateView: some View {
         VStack(spacing: AppConstants.Spacing.md) {
             Image(systemName: "calendar.badge.clock")
-                .font(.system(size: 50))
+                .font(.system(size: AppConstants.IconSize.jumbo))
                 .foregroundColor(.textPlaceholder)
             
             Text("暂无周期记录")
@@ -161,7 +159,7 @@ struct CycleHistoryView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(AppConstants.Spacing.xxl)
-        .background(colorScheme == .dark ? Color(.secondarySystemBackground) : .white)
+        .background(Color.cardBackground)
         .cornerRadius(AppConstants.CornerRadius.large)
     }
 }
@@ -174,13 +172,11 @@ struct StatisticCard: View {
     let icon: String
     let color: Color
     
-    @Environment(\.colorScheme) private var colorScheme
-    
     var body: some View {
         VStack(spacing: AppConstants.Spacing.sm) {
             HStack {
                 Image(systemName: icon)
-                    .font(.system(size: 16))
+                    .font(.system(size: AppConstants.IconSize.md))
                     .foregroundColor(color)
                 
                 Spacer()
@@ -188,7 +184,7 @@ struct StatisticCard: View {
             
             HStack(alignment: .lastTextBaseline, spacing: 2) {
                 Text(value)
-                    .font(.system(size: 28, weight: .bold))
+                    .font(.system(size: AppConstants.FontSize.title1, weight: .bold))
                     .foregroundColor(color)
                 
                 Text(unit)
@@ -202,7 +198,7 @@ struct StatisticCard: View {
         }
         .frame(maxWidth: .infinity)
         .padding(AppConstants.Spacing.md)
-        .background(color.opacity(colorScheme == .dark ? 0.15 : 0.1))
+        .background(color.opacity(0.1))
         .cornerRadius(AppConstants.CornerRadius.medium)
     }
 }
@@ -279,7 +275,7 @@ struct CycleRecordRow: View {
                     if let days = record.periodDays {
                         HStack(spacing: 2) {
                             Image(systemName: "clock")
-                                .font(.system(size: 10))
+                                .font(.system(size: AppConstants.IconSize.tiny))
                             Text("\(days)天")
                         }
                         .font(.system(size: AppConstants.FontSize.caption))
@@ -288,7 +284,7 @@ struct CycleRecordRow: View {
                     
                     HStack(spacing: 2) {
                         Image(systemName: flowIcon)
-                            .font(.system(size: 10))
+                            .font(.system(size: AppConstants.IconSize.tiny))
                         Text(record.flowLevel)
                     }
                     .font(.system(size: AppConstants.FontSize.caption))
@@ -297,7 +293,7 @@ struct CycleRecordRow: View {
                     if !record.symptoms.isEmpty {
                         HStack(spacing: 2) {
                             Image(systemName: "note.text")
-                                .font(.system(size: 10))
+                                .font(.system(size: AppConstants.IconSize.tiny))
                             Text("\(record.symptoms.count)个症状")
                         }
                         .font(.system(size: AppConstants.FontSize.caption))

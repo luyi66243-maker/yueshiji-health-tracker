@@ -6,8 +6,7 @@ import SwiftData
 struct ProfileView: View {
     
     /// 环境中的 ModelContext
-    @Environment(\.modelContext) private var modelContext
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\\.modelContext) private var modelContext
     
     /// 查询用户档案
     @Query private var userProfiles: [UserProfile]
@@ -52,12 +51,12 @@ struct ProfileView: View {
     
     /// 自适应背景色
     private var backgroundColorAdaptive: Color {
-        colorScheme == .dark ? Color(.systemBackground) : Color.creamBackground
+        Color.creamBackground
     }
     
     /// 自适应卡片背景色
     private var cardBackgroundAdaptive: Color {
-        colorScheme == .dark ? Color(.secondarySystemBackground) : Color.cardBackground
+        Color.cardBackground
     }
     
     /// 用户信息卡片
@@ -71,7 +70,7 @@ struct ProfileView: View {
                         .frame(width: 70, height: 70)
                     
                     Image(systemName: "person.circle.fill")
-                        .font(.system(size: 30))
+                        .font(.system(size: AppConstants.IconSize.hero))
                         .foregroundColor(.white)
                 }
                 
@@ -97,7 +96,7 @@ struct ProfileView: View {
                     EditProfileView()
                 } label: {
                     Image(systemName: "pencil.circle.fill")
-                        .font(.system(size: 28))
+                        .font(.system(size: AppConstants.IconSize.display))
                         .foregroundColor(.primaryPink)
                 }
             }
@@ -111,8 +110,8 @@ struct ProfileView: View {
         .background(
             LinearGradient(
                 colors: [
-                    colorScheme == .dark ? Color.primaryPink.opacity(0.2) : Color.primaryPink.opacity(0.1),
-                    colorScheme == .dark ? Color.lavender.opacity(0.15) : Color.lavender.opacity(0.1)
+                    Color.primaryPink.opacity(0.15),
+                    Color.lavender.opacity(0.12)
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
@@ -342,8 +341,6 @@ struct HealthDataCard: View {
     let unit: String
     let color: Color
     
-    @Environment(\.colorScheme) private var colorScheme
-    
     var body: some View {
         VStack(spacing: AppConstants.Spacing.xs) {
             Text(title)
@@ -364,7 +361,7 @@ struct HealthDataCard: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, AppConstants.Spacing.md)
-        .background(color.opacity(colorScheme == .dark ? 0.2 : 0.1))
+        .background(color.opacity(0.15))
         .cornerRadius(AppConstants.CornerRadius.medium)
     }
 }
@@ -378,7 +375,7 @@ struct MenuRowContent: View {
     var body: some View {
         HStack(spacing: AppConstants.Spacing.md) {
             Image(systemName: icon)
-                .font(.system(size: 20))
+                .font(.system(size: AppConstants.IconSize.xl))
                 .foregroundColor(color)
                 .frame(width: 30)
             
@@ -389,7 +386,7 @@ struct MenuRowContent: View {
             Spacer()
             
             Image(systemName: "chevron.right")
-                .font(.system(size: 14))
+                .font(.system(size: AppConstants.IconSize.sm))
                 .foregroundColor(.textPlaceholder)
         }
         .padding(.horizontal, AppConstants.Spacing.md)

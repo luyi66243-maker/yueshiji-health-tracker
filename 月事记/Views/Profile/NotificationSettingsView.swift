@@ -391,13 +391,13 @@ struct NotificationSettingsView: View {
                     Text(template.body)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                        .lineSpacing(4)
+                        .lineSpacing(AppConstants.LineSpacing.normal)
                 }
                 .padding()
                 .background(
                     RoundedRectangle(cornerRadius: 16)
                         .fill(Color.creamBackground)
-                        .shadow(color: .black.opacity(0.08), radius: 8, y: 4)
+                        .shadow(AppConstants.Shadow.elevated)
                 )
                 .padding()
                 

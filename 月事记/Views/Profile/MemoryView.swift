@@ -123,7 +123,7 @@ struct MemoryView: View {
         VStack(spacing: 16) {
             Spacer()
             Image(systemName: "brain.head.profile")
-                .font(.system(size: 60))
+                .font(.system(size: AppConstants.IconSize.emptyState))
                 .foregroundColor(.secondary.opacity(0.5))
             Text("还没有记忆")
                 .font(.title2)
@@ -204,7 +204,7 @@ struct MemoryRow: View {
         HStack(spacing: 2) {
             ForEach(0..<5, id: \.self) { index in
                 Image(systemName: index < memory.importance ? "star.fill" : "star")
-                    .font(.system(size: 10))
+                    .font(.system(size: AppConstants.IconSize.tiny))
                     .foregroundColor(index < memory.importance ? .yellow : .secondary.opacity(0.3))
             }
         }
@@ -230,7 +230,7 @@ struct FilterChip: View {
             HStack(spacing: 4) {
                 if let icon = icon {
                     Text(icon)
-                        .font(.system(size: 14))
+                        .font(.system(size: AppConstants.IconSize.sm))
                 }
                 Text(title)
                     .font(.subheadline)
@@ -238,8 +238,8 @@ struct FilterChip: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(isSelected ? Color.pink.opacity(0.15) : Color(.systemGray5))
-            .foregroundColor(isSelected ? .pink : .primary)
+            .background(isSelected ? Color.primaryPink.opacity(0.15) : Color.lightGrayBackground)
+            .foregroundColor(isSelected ? .primaryPink : .textPrimary)
             .cornerRadius(20)
         }
         .buttonStyle(PlainButtonStyle())
